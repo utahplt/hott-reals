@@ -33,11 +33,12 @@ Premetric completions
 
 - [x] Eliminators
 - [x] Properties of closeness, for example that the completion is a complete premetric space
-- [ ] Extension principles for various classes of functions
+- [x] Extension principles for univariate non-espansive and lipschitz functions
+- [ ] More general extension principles
 
 Reals
 
-- [ ] Definition
+- [x] Definition
 - [ ] Algebra: addition, lattice, multiplication, reciprocal
 - [ ] Order: non-strict and strict inequality, addition compatibility, magnitude, multiplication compatibility
 - [ ] Archimedean ordered field

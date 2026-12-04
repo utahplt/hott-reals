@@ -1,5 +1,46 @@
 {
   "nodes": {
+    "agda": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794552819,
+        "narHash": "sha256-0zXyUgcd85II5BkeqQuU40ERd4AgbE9Dhzmyg0uY7Iw=",
+        "owner": "agda",
+        "repo": "agda",
+        "rev": "da046d6903b7f587f5add669650e52f378f57834",
+        "type": "github"
+      },
+      "original": {
+        "owner": "agda",
+        "ref": "v2.9.0",
+        "repo": "agda",
+        "type": "github"
+      }
+    },
+    "agda-mcp": {
+      "inputs": {
+        "agda": "agda",
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796252166,
+        "narHash": "sha256-dAM29v4LgQytkM3lyWNnTNgWRsrm0O2kpDeolDlhVHI=",
+        "owner": "broughjt",
+        "repo": "agda-mcp",
+        "rev": "a638fb8126f1fd790c7f9ea24347910743182d82",
+        "type": "github"
+      },
+      "original": {
+        "owner": "broughjt",
+        "repo": "agda-mcp",
+        "type": "github"
+      }
+    },
     "cubical": {
       "flake": false,
       "locked": {
@@ -53,6 +94,7 @@
     },
     "root": {
       "inputs": {
+        "agda-mcp": "agda-mcp",
         "cubical": "cubical",
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs"

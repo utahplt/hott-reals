@@ -3,11 +3,11 @@
     "cubical": {
       "flake": false,
       "locked": {
-        "lastModified": 1795047760,
-        "narHash": "sha256-zUQkdBXTIwKXtYpV1Mylemeoa0puXPxQ6KgMApNBh9o=",
+        "lastModified": 1796425081,
+        "narHash": "sha256-ZT2R9PqheswbYmmoGy4lfe2adUm0BYzfiJkU8E2pQ08=",
         "owner": "utahplt",
         "repo": "cubical",
-        "rev": "5a4673ebaf97fb5021b8665a3c80f893ab062283",
+        "rev": "59b1ec8f64c2c15c8c526e14bf6f55aa72ef35b3",
         "type": "github"
       },
       "original": {

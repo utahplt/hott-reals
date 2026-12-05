@@ -70,7 +70,7 @@ The provided dev shell includes Agda and writes a `.agda/libraries` file so that
 Editors:
 
 - Emacs: use [envrc](https://github.com/purcell/envrc) or [direnv.el](https://github.com/wbolster/emacs-direnv) if you want to avoid having to launch Emacs from within the dev shell.
-- VSCode: use the agda-mode (banacorn) and direnv (mkhl) extensions. The workspace settings in `.vscode/settings.json` point agda-mode at `agda` from the dev shell and stop it from offering to download the Agda language server. If agda-mode still runs an old Agda after an update, check that your user settings don't override `agdaMode.connection.paths` with a `/nix/store/...` path.
+- VSCode: use the agda-mode (banacorn) and direnv (mkhl) extensions. The workspace settings in `.vscode/settings.json` point agda-mode at `agda` from the dev shell and stop it from offering to download the Agda language server. If agda-mode still runs an old Agda after an update, check whether it has added a `/nix/store/...` path to `agdaMode.connection.paths`.
 
 Development
 ---

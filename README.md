@@ -75,7 +75,7 @@ Editors:
 Development
 ---
 
-Ultimately, our goal is to get much of this content merged into [agda/cubical](https://github.com/agda/cubical). However, it is too much for one PR, so the plan is to develop the content here and then make small, incremental PRs to cubical. There are two open now:
+Ultimately, our goal is to get much of this content merged into [agda/cubical](https://github.com/agda/cubical). However, it is too much for one PR, so the plan is to develop the content here and then make small, incremental PRs to cubical. The two most recently open PRs have been merged:
 
 - https://github.com/agda/cubical/pull/1331: Heyting, ordered, and Archimedean fields
 - https://github.com/agda/cubical/pull/1333: Positive rationals and premetric spaces

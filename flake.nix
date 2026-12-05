@@ -13,13 +13,18 @@
       url = "github:utahplt/cubical/hott-reals";
       flake = false;
     };
+    agda-mcp = {
+      url = "github:broughjt/agda-mcp";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+    };
   };
 
-  outputs = { self, nixpkgs, flake-utils, cubical }:
+  outputs = { self, nixpkgs, flake-utils, cubical, agda-mcp }:
     flake-utils.lib.eachDefaultSystem
       (system:
         let
-          pkgs = nixpkgs.legacyPackages.${system};
+          pkgs = nixpkgs.legacyPackages.${system}.extend agda-mcp.overlays.default;
           cubical' = pkgs.agdaPackages.cubical.overrideAttrs (_: {
             version = "hott-reals-${cubical.shortRev}";
             src = cubical;
@@ -42,10 +47,10 @@
               default = libraries.hott-reals;
             };
 
-            checks = libraries;
+            checks = libraries // { inherit (pkgs) agdai; };
 
             devShells.default = pkgs.mkShell {
-              buildInputs = [ pkgs.agda.unwrapped ];
+              buildInputs = [ pkgs.agda.unwrapped pkgs.agdai ];
               shellHook = ''
                 root=$(git rev-parse --show-toplevel)
                 export AGDA_DIR="$root/.agda"

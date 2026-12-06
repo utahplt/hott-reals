@@ -1,0 +1,4 @@
+{
+  "agdaMode.connection.paths": ["agda"],
+  "agdaMode.connection.downloadPolicy": "No, and don't ask again"
+}

@@ -11,6 +11,7 @@ open import Cubical.Foundations.HLevels
 open import Cubical.Foundations.Isomorphism
 
 import Cubical.Data.Rationals.Properties as ℚ
+open import Cubical.Data.Nat
 open import Cubical.Data.Rationals.Positive
 open import Cubical.Data.Sigma
 
@@ -24,6 +25,7 @@ open import Cubical.Algebra.OrderedCommRing.Instances.Rationals
 open import Cubical.Relation.Premetric
 open import Cubical.Relation.Premetric.Mappings
 open import Cubical.Relation.Premetric.Instances.Function
+open import HoTTReals.Relation.Premetric.Instances.Function
 open import Cubical.Relation.Premetric.Instances.Scaled
 open import HoTTReals.Relation.Premetric.Completion
 import HoTTReals.Relation.Premetric.Completion.Properties as ℭProperties
@@ -204,3 +206,23 @@ module _ (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN
 
     liftL∘ι : (f : L[ M , N ]) → fst (liftL f) ∘ ι ≡ fst f
     liftL∘ι = snd ∘ ΣLiftL
+
+module nAry (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN ℓN') where
+  private
+    ℭM = ℭPremetricSpace ℓM' M
+    module M = PremetricStr (snd M)
+    module N = PremetricStr (snd N)
+    module ℭM where
+      open PremetricStr (snd ℭM) public
+      open ℭProperties ℓM' M public
+
+  module nAryLiftⁿ (N-com : isComplete N) where
+    open Liftⁿ
+    open ∘Properties ℭM
+
+    _AryLiftNEⁿ : (n : ℕ) → NE[ n AryNE[ M , N ]PrSpace , n AryNE[ ℭM , N ]PrSpace ]
+    zero  AryLiftNEⁿ = idⁿ
+    suc n AryLiftNEⁿ = (n AryLiftNEⁿ ⁿ∘ⁿ-) ∘NE liftNEⁿ M _ (isCompleteNAryNE n M N N-com)
+
+    _AryLiftNE : (n : ℕ) → n AryNE[ M , N ] → n AryNE[ ℭM , N ]
+    n AryLiftNE = fst (n AryLiftNEⁿ)

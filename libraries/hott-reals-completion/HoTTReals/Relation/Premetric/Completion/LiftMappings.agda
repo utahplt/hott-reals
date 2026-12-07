@@ -208,21 +208,15 @@ module _ (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN
     liftL∘ι = snd ∘ ΣLiftL
 
 module nAry (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN ℓN') where
-  private
-    ℭM = ℭPremetricSpace ℓM' M
-    module M = PremetricStr (snd M)
-    module N = PremetricStr (snd N)
-    module ℭM where
-      open PremetricStr (snd ℭM) public
-      open ℭProperties ℓM' M public
+  private ℭM = ℭPremetricSpace ℓM' M
 
   module nAryLiftⁿ (N-com : isComplete N) where
-    open Liftⁿ
-    open ∘Properties ℭM
 
     _AryLiftNEⁿ : (n : ℕ) → NE[ n AryNE[ M , N ]PrSpace , n AryNE[ ℭM , N ]PrSpace ]
     zero  AryLiftNEⁿ = idⁿ
-    suc n AryLiftNEⁿ = (n AryLiftNEⁿ ⁿ∘ⁿ-) ∘NE liftNEⁿ M _ (isCompleteNAryNE n M N N-com)
+    suc n AryLiftNEⁿ = (n AryLiftNEⁿ ⁿ∘ⁿ-) ∘NE liftNEⁿ where
+      open ∘Properties ℭM
+      open Liftⁿ M (n AryNE[ M , N ]PrSpace) (isCompleteNAryNE n M N N-com)
 
     _AryLiftNE : (n : ℕ) → n AryNE[ M , N ] → n AryNE[ ℭM , N ]
     n AryLiftNE = fst (n AryLiftNEⁿ)

@@ -2,4 +2,5 @@ name: hott-reals-completion
 include: .
 depend:
   cubical
+
 flags: --cubical --no-import-sorts --guardedness --safe

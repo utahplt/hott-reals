@@ -18,7 +18,7 @@ open import HoTTReals.Relation.Premetric.Completion.Base ℚPrSpace public renam
   ℭ to ℝ ; ι to rat ; eqℭ to eqℝ ; ι-ι to rat-rat ; ι-lim to rat-lim ; lim-ι to lim-rat)
 open import HoTTReals.Relation.Premetric.Completion.Properties _ ℚPrSpace
   public renaming (
-    isSetℭ to isSetℝ ; ℭPremetricSpace to ℝPremetricSpace ; isCompleteℭ to isCompleteℝ
+    isSetℭ to isSetℝ ; ℭPremetricSpace to ℝPrSpace ; isCompleteℭ to isCompleteℝ
   ; isInjectiveι to isInjectiveRat ; isEmbeddingι to isEmbeddingRat
   ; ιᴵ to ratᴵ ; ιⁿ to ratⁿ ; ιᶜ to ratᶜ ; ιᵘᶜ to ratᵘᶜ ; ιᴸ to ratᴸ)
 

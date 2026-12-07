@@ -95,8 +95,8 @@ module _ (M : PremetricSpace ℓM ℓM') (N : PremetricSpace ℓN ℓN') where
   isNAryNE zero            f = Unit*
   isNAryNE (suc zero)      f = IsNonExpansive (snd M) f (snd N)
   isNAryNE (suc n@(suc _)) f =
-      (∀ (xs : Vec ⟨ M ⟩ n) → IsNonExpansive (snd M) (f $ⁿ_ ∘ (_∷ xs)) (snd N))
-    × (∀ x → isNAryNE n (f x))
+      (∀ x → isNAryNE n (f x))
+    × (∀ (xs : Vec ⟨ M ⟩ n) → IsNonExpansive (snd M) (f $ⁿ_ ∘ (_∷ xs)) (snd N))
 
   private
     makeNAryNE₊₁ : ∀ n → (f : nAryOp (suc n) ⟨ M ⟩ ⟨ N ⟩)
@@ -104,18 +104,18 @@ module _ (M : PremetricSpace ℓM ℓM') (N : PremetricSpace ℓN ℓN') where
     makeNAryNEⁿ  : ∀ n → (f : nAryOp (suc (suc n)) ⟨ M ⟩ ⟨ N ⟩)
                  → (fNE : isNAryNE (suc (suc n)) f)
                  → ∀ x y ε → x M.≈[ ε ] y
-                 → suc n [      makeNAryNE₊₁ n (f x) (snd fNE x)
-                         ≈[ ε ] makeNAryNE₊₁ n (f y) (snd fNE y) ]
+                 → suc n [      makeNAryNE₊₁ n (f x) (fst fNE x)
+                         ≈[ ε ] makeNAryNE₊₁ n (f y) (fst fNE y) ]
 
     makeNAryNE₊₁  zero    f fNE = f , fNE
-    fst (makeNAryNE₊₁  (suc n) f fNE) x = makeNAryNE₊₁ n (f x) (snd fNE x)
+    fst (makeNAryNE₊₁  (suc n) f fNE) x = makeNAryNE₊₁ n (f x) (fst fNE x)
     snd (makeNAryNE₊₁  (suc n) f fNE) .pres≈ = makeNAryNEⁿ n f fNE
 
     makeNAryNEⁿ zero    f fNE = λ x y ε → _∘ M.isRounded≈ x y ε $
-      PT.map $ map-snd $ map-snd λ x≈y z → fst fNE (z ∷ []) .pres≈ x y _ x≈y
+      PT.map $ map-snd $ map-snd λ x≈y z → snd fNE (z ∷ []) .pres≈ x y _ x≈y
     makeNAryNEⁿ (suc n) f fNE = λ x y ε → _∘ M.isRounded≈ x y ε $
       PT.map $ map-snd $ map-snd λ x≈y z →
-        makeNAryNEⁿ n (flip f z) (fst fNE ∘ (z ∷_) , λ a → snd (snd fNE a) z) x y _ x≈y
+        makeNAryNEⁿ n (flip f z) ((λ a → fst (fst fNE a) z) , snd fNE ∘ (z ∷_)) x y _ x≈y
 
   makeNAryNE : ∀ n → (f : nAryOp n ⟨ M ⟩ ⟨ N ⟩) → isNAryNE n f → n AryNE[ M , N ]
   makeNAryNE zero    f fNE = f
@@ -126,8 +126,8 @@ module _ (n : ℕ) (M : PremetricSpace ℓM ℓM') (N : PremetricSpace ℓN ℓN
   record MakeNAryNE : Type (ℓ-max (nAryLevel ℓM ℓN n) (ℓ-max (ℓ-max ℓM ℓM') ℓN')) where
     no-eta-equality
     field
-      fun   : nAryOp n ⟨ M ⟩ ⟨ N ⟩
-      pres≈ : isNAryNE M N n fun
+      fun : nAryOp n ⟨ M ⟩ ⟨ N ⟩
+      ne≈ : isNAryNE M N n fun
 
     go : n AryNE[ M , N ]
-    go = makeNAryNE M N n fun pres≈
+    go = makeNAryNE M N n fun ne≈

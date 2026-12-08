@@ -3,7 +3,7 @@
 
 == `Algebra.OrderedAbGroup.Properties`
 
-For #statement-range(<plusEquivR>, <negJoin>), let $G$ be an ordered abelian group (@IsOrderedAbGroup).
+#hypotheses[let $G$ be an ordered abelian group (@IsOrderedAbGroup)][
 
 #lemma(<plusEquivR>, agda: "+PseudolatticeEquivR")[
   For every $z : G$, the map $x |-> x + z colon G -> G$ which translates by $z$ is an order automorphism (@IsPseudolatticeEquiv).
@@ -92,12 +92,13 @@ For #statement-range(<plusEquivR>, <negJoin>), let $G$ be an ordered abelian gro
   $
   because joins in $op(G)$ are meets in $G$.
 ]
+]
 
 #definition(<abs>, agda: "abs")[
   The *absolute value* of an element $z : G$ of an ordered abelian group $G$ is $abs(z) := z union.sq (-z)$.
 ]
 
-For #statement-range(<leAbs>, <absLtNegLt>), let $G$ be an ordered abelian group.
+#hypotheses[let $G$ be an ordered abelian group][
 
 #lemma(<leAbs>, agda: "≤abs")[
   For all $z : G$, $z <= abs(z)$.
@@ -284,4 +285,5 @@ For #statement-range(<leAbs>, <absLtNegLt>), let $G$ be an ordered abelian group
 ]
 #proof[
   We have $-x <= abs(x) < y$ (@negLeAbs), which gives $-x < y$, and then @negFlipLt gives $-y < -(-x) = x$.
+]
 ]

@@ -9,7 +9,7 @@
   The *dual* $op(L)$ of a lattice $L$ (@IsPseudolattice) is the set $L$ with its order reversed. That is, $x <= y$ in $op(L)$ if and only if $y <= x$ in $L$. It is again a lattice, in which the meet is the join $union.sq$ of $L$ and the join is the meet $inter.sq$ of $L$.
 ]
 
-For #statement-range(<meetMono>, <joinMonoL>), let $L$ be a lattice.
+#hypotheses[let $L$ be a lattice][
 
 #lemma(<meetMono>, agda: "∧Mono")[
   For all $x, y, z, w : L$, if $x <= y$ and $z <= w$, then $x inter.sq z <= y inter.sq w$.
@@ -56,8 +56,9 @@ For #statement-range(<meetMono>, <joinMonoL>), let $L$ be a lattice.
 #proof[
   Apply @joinMono with $z <= z$.
 ]
+]
 
-For #statement-range(<leEquivFunIffInvEqLe>, <presJoin>), let $L$ and $M$ be lattices and $e colon L -> M$ an order isomorphism (@IsPseudolatticeEquiv).
+#hypotheses[let $L$ and $M$ be lattices and $e colon L -> M$ an order isomorphism (@IsPseudolatticeEquiv)][
 
 #lemma(<leEquivFunIffInvEqLe>, agda: "≤equivFun≃invEq≤")[
   For all $x : L$ and $m : M$, $m <= e(x)$ if and only if $e^(-1)(m) <= x$.
@@ -95,6 +96,7 @@ For #statement-range(<leEquivFunIffInvEqLe>, <presJoin>), let $L$ and $M$ be lat
 ]
 #proof[
   Apply @presMeet to $e colon op(L) -> op(M)$, which is an order isomorphism by @DualPseudolatticeEquiv. Meets in $op(L)$ and $op(M)$ are joins in $L$ and $M$, so the result reads $e(x union.sq y) = e(x) union.sq e(y)$.
+]
 ]
 
 Taken together, @presMeet and @presJoin say that an order isomorphism is an isomorphism of lattices in the algebraic sense of a bijection preserving $inter.sq$ and $union.sq$.

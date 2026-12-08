@@ -75,6 +75,26 @@
   document
 }
 
-// "Statements 2.1 to 2.11", for a hypothesis that scopes over a run of
-// statements.
-#let statement-range(first, last) = [Statements #ref(first, supplement: none) to #ref(last, supplement: none)]
+// Helper for hypotheses shared by a run of statements, such as "let $G$ be an
+// ordered abelian group".
+#let hypotheses(hypotheses, body) = {
+  [#metadata("start")<hypotheses-start>]
+  context {
+    let start = here()
+    let end = query(selector(<hypotheses-end>).after(start)).first().location()
+    let nested = query(selector(<hypotheses-start>).after(start).before(end))
+    assert(nested.len() == 0, message: "hypotheses blocks do not nest")
+    let members = query(selector(figure.where(kind: statement-kind)).after(start).before(end))
+    assert(members.len() > 0, message: "hypotheses block without statements")
+    let number(statement) = ref(statement.label, supplement: none)
+    let range = if members.len() == 1 {
+      [#members.first().supplement #number(members.first())]
+    } else {
+      [Statements #number(members.first()) to #number(members.last())]
+    }
+    [#metadata((hypotheses: hypotheses, statements: members.map(m => str(m.label))))<hypotheses>]
+    par[For #range, #hypotheses.]
+  }
+  body
+  [#metadata("end")<hypotheses-end>]
+}

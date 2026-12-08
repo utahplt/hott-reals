@@ -9,7 +9,7 @@
   The additive structure of a commutative ring is an abelian group, and the remaining axioms of @IsOrderedAbGroup are among those of @IsOrderedCommRing verbatim.
 ]
 
-For #statement-range(<mulNonNeg>, <selfSeparated>), let $R$ be an ordered commutative ring (@IsOrderedCommRing).
+#hypotheses[let $R$ be an ordered commutative ring (@IsOrderedCommRing)][
 
 #lemma(<mulNonNeg>, agda: "0≤·")[
   For all $x, y : R$, if $0 <= x$ and $0 <= y$, then $0 <= x dot y$.
@@ -56,5 +56,6 @@ For #statement-range(<mulNonNeg>, <selfSeparated>), let $R$ be an ordered commut
 
 #lemma(<selfSeparated>, agda: "selfSeparated")[
   For all $x, y : R$, if $abs(x - y) < z$ for every $z : R$ with $0 < z$, then $x = y$.
+]
 ]
 // TODO: Write proof for this because I'm interested in it.

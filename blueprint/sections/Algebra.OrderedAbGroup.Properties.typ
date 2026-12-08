@@ -3,17 +3,17 @@
 
 == `Algebra.OrderedAbGroup.Properties`
 
-#hypotheses[let $G$ be an ordered abelian group (@IsOrderedAbGroup)][
+#hypotheses[fix an ordered abelian group $G$ (@IsOrderedAbGroup)][
 
 #lemma(<plusEquivR>, agda: "+PseudolatticeEquivR")[
-  For every $z : G$, the map $x |-> x + z colon G -> G$ which translates by $z$ is an order automorphism (@IsPseudolatticeEquiv).
+  For every $z : G$, the map $x |-> x + z colon G -> G$, which translates by $z$, is an order automorphism (@IsPseudolatticeEquiv).
 ]
 #proof[
   We show that $x |-> x + z$ has an inverse, is monotone, and reflects order. Its inverse is $x |-> x - z$, because $G$ is an abelian group under addition, and hence
   $
     (x + z) - z = x = (x - z) + z
   $
-  for all $x : G$. We can view the statement that $x <= y$ implies $x + z <= y + z$ for all $x, y, z$ as the statement that the map $x |-> x + z$ is monotone for all $z$, so we have this by corresponding axiom of ordered abelian groups. The same axiom at $-z$ yields that the inverse is monotone too. If $x + z <= y + z$, then
+  for all $x : G$. We can view the statement that $x <= y$ implies $x + z <= y + z$ for all $x, y, z$ as the statement that the map $x |-> x + z$ is monotone for all $z$, and we have this first formulation by the corresponding axiom of ordered abelian groups. The same axiom applied at $-z$ shows that the inverse is monotone too. If $x + z <= y + z$, then
   $
     x = (x + z) - z <= (y + z) - z = y,
   $
@@ -39,21 +39,21 @@
   Addition on the right reflects order. For all $x, y, z : G$, if $x + z <= y + z$, then $x <= y$.
 ]
 #proof[
-  Adding $-z$ on the right (@IsOrderedAbGroup) gives $(x + z) - z <= (y + z) - z$, and by the abelian group laws $(x + z) - z = x$ and $(y + z) - z = y$.
+  Adding $-z$ on the right (@IsOrderedAbGroup) gives $(x + z) - z <= (y + z) - z$. By the abelian group laws, $(x + z) - z = x$ and $(y + z) - z = y$, and so $x <= y$.
 ]
 
 #lemma(<plusCancelRLt>, agda: "+CancelR<")[
   Addition on the right reflects strict order. For all $x, y, z : G$, if $x + z < y + z$, then $x < y$.
 ]
 #proof[
-  As in the proof of @plusCancelRLe, with strict monotonicity of addition (@IsOrderedAbGroup) in place of monotonicity.
+  The same proof as @plusCancelRLe, but with strict monotonicity of addition (@IsOrderedAbGroup) in place of non-strict monotonicity.
 ]
 
 #lemma(<negFlipLe>, agda: "-Flip≤")[
   For all $x, y : G$, if $x <= y$, then $-y <= -x$.
 ]
 #proof[
-  Adding $-x - y$ on the right gives $x + (-x - y) <= y + (-x - y)$, and by the abelian group laws $x + (-x - y) = -y$ and $y + (-x - y) = -x$.
+  Adding $-x - y$ on the right gives $x + (-x - y) <= y + (-x - y)$. By the abelian group laws, $x + (-x - y) = -y$ and $y + (-x - y) = -x$, and so $-y <= -x$.
 ]
 
 #lemma(<negFlipLt>, agda: "-Flip<")[
@@ -67,7 +67,7 @@
   Negation $x |-> -x$ is an order isomorphism $G -> op(G)$ from $G$ to its dual (@DualPseudolattice).
 ]
 #proof[
-  We show that negation has an inverse, is monotone, and reflects order. It is its own inverse, since $-(-x) = x$. It is monotone as a map $G -> op(G)$: if $x <= y$, then $-y <= -x$ in $G$ (@negFlipLe), which is $-x <= -y$ in $op(G)$. Its inverse is monotone as a map $op(G) -> G$: if $x <= y$ in $op(G)$, then $y <= x$ in $G$, and negation gives $-x <= -y$ in $G$. Monotonicity of the inverse is order reflection of the original, as in @plusEquivR.
+  We show that negation has an inverse, is monotone, and reflects order. It is its own inverse, since $-(-x) = x$. It is monotone as a map $G -> op(G)$, because if $x <= y$, then $-y <= -x$ in $G$ (@negFlipLe), which is $-x <= -y$ in $op(G)$. Its inverse is monotone as a map $op(G) -> G$, since if $x <= y$ in $op(G)$, then $y <= x$ in $G$, and negation gives $-x <= -y$ in $G$. Monotonicity of the inverse is order reflection of the original, as in @plusEquivR.
   // TODO: See TODO above about pulling out this reflective monotone inverse argument
 ]
 
@@ -75,7 +75,7 @@
   For all $x, y : G$, $-(x inter.sq y) = (-x) union.sq (-y)$.
 ]
 #proof[
-  Apply @presMeet to negation $e colon G -> op(G)$, an order isomorphism by @negPseudolatticeEquiv. This gives
+  Apply @presMeet to negation $e colon G -> op(G)$, which is an order isomorphism by @negPseudolatticeEquiv. This gives
   $
     -(x inter.sq y) = e(x inter.sq_G y) = e(x) inter.sq_(op(G)) e(y) = (-x) union.sq (-y),
   $
@@ -86,7 +86,7 @@
   For all $x, y : G$, $-(x union.sq y) = (-x) inter.sq (-y)$.
 ]
 #proof[
-  Apply @presJoin to negation $e colon G -> op(G)$, an order isomorphism by @negPseudolatticeEquiv. This gives
+  Apply @presJoin to negation $e colon G -> op(G)$, which is an order isomorphism by @negPseudolatticeEquiv. This gives
   $
     -(x union.sq y) = e(x union.sq_G y) = e(x) union.sq_(op(G)) e(y) = (-x) inter.sq (-y),
   $
@@ -95,7 +95,10 @@
 ]
 
 #definition(<abs>, agda: "abs")[
-  The *absolute value* of an element $z : G$ of an ordered abelian group $G$ is $abs(z) := z union.sq (-z)$.
+  For all abelian groups $G$, the *absolute value* of an element $z : G$ is defined as
+  $
+    abs(z) := z union.sq (-z).
+  $
 ]
 
 #hypotheses[let $G$ be an ordered abelian group][
@@ -118,7 +121,7 @@
   For all $z : G$, $0 <= abs(z)$.
 ]
 #proof[
-  By @IsOrderedAbGroup, $0 <= abs(z)$ if and only if not $abs(z) < 0$, so suppose $abs(z) < 0$. Then $-0 < -abs(z)$ by @negFlipLt, $-abs(z) <= -z$ by @negFlipLe applied to @leAbs, and $-z <= abs(z)$ by @negLeAbs. Since $-0 = 0$, this reads
+  By @IsOrderedAbGroup, $0 <= abs(z)$ if and only if not $abs(z) < 0$, so suppose $abs(z) < 0$. Then $-0 < -abs(z)$ by @negFlipLt, $-abs(z) <= -z$ by @negFlipLe applied to @leAbs, and $-z <= abs(z)$ by @negLeAbs. Since $-0 = 0$, this gives
   $
     0 < -abs(z) <= -z <= abs(z) < 0,
   $
@@ -142,9 +145,9 @@
 #proof[
   We compute
   $
-    abs(x - y) = abs(--(x - y)) = abs(-(x - y)) = abs(y - x),
+    abs(x - y) = abs(--(x - y)) = abs(-(x - y)) = abs(y - x).
   $
-  which uses that negation is its own inverse, @absNeg, and the group laws.
+  This uses that negation is its own inverse, @absNeg, and the group laws.
 
   // TODO: Copy editing
 ]
@@ -162,7 +165,7 @@
 #lemma(<absDeltaMeetR>, agda: "absΔ⊓≤R")[
   For all $x, y, z : G$,
   $
-    abs((x inter.sq z) - (y inter.sq z)) <= abs(x - y).
+    abs(x inter.sq z - y inter.sq z) <= abs(x - y).
   $
 ]
 #proof[
@@ -170,7 +173,7 @@
   $
     (x inter.sq z) - d = (x - d) inter.sq (z - d) <= y inter.sq z
   $
-  by @meetTranslate and @meetMono, that is, $(x inter.sq z) - (y inter.sq z) <= d$. The same argument with $x$ and $y$ exchanged gives $(y inter.sq z) - (x inter.sq z) <= abs(y - x) = d$ (@absSubComm). So $d$ is an upper bound of both $(x inter.sq z) - (y inter.sq z)$ and its negation, and therefore $d$ is an upper bound of their join, which is $abs((x inter.sq z) - (y inter.sq z))$. In other words,
+  by @meetTranslate and @meetMono. Rearranging, this is $(x inter.sq z) - (y inter.sq z) <= d$. The same argument with $x$ and $y$ exchanged gives $(y inter.sq z) - (x inter.sq z) <= abs(y - x) = d$ (@absSubComm). So $d$ is an upper bound of both $(x inter.sq z) - (y inter.sq z)$ and its negation, and therefore $d$ is an upper bound of their join, which is $abs((x inter.sq z) - (y inter.sq z))$. In other words,
   $
     abs((x inter.sq z) - (y inter.sq z)) <= d = abs(x - y).
   $
@@ -179,7 +182,7 @@
 #corollary(<absDeltaMeetL>, agda: "absΔ⊓≤L")[
   For all $x, y, z : G$,
   $
-    abs((x inter.sq y) - (x inter.sq z)) <= abs(y - z).
+    abs(x inter.sq y - x inter.sq z) <= abs(y - z).
   $
 ]
 #proof[
@@ -189,7 +192,7 @@
 #corollary(<absDeltaJoinR>, agda: "absΔ⊔≤R")[
   For all $x, y, z : G$,
   $
-    abs((x union.sq z) - (y union.sq z)) <= abs(x - y).
+    abs(x union.sq z - y union.sq z) <= abs(x - y).
   $
 ]
 #proof[
@@ -200,11 +203,11 @@
   Also
   $
     abs(-a - (-b)) = abs(-(a - b)) = abs(a - b)$
-  for all $a, b : G$ (@absNeg). So applying @absDeltaMeetR to $-x$, $-y$, and $-z$ reads
+  for all $a, b : G$ (@absNeg). So applying @absDeltaMeetR to $-x$, $-y$, and $-z$ gives
   $
-    abs(-(x union.sq z) - (-(y union.sq z))) <= abs(-x - (-y)),
+    abs(-(x union.sq z) - (-(y union.sq z))) <= abs(-x - (-y)).
   $
-  that is,
+  Simplifying yields
   $
     abs((x union.sq z) - (y union.sq z)) <= abs(x - y).
   $
@@ -213,18 +216,18 @@
 #corollary(<absDeltaJoinL>, agda: "absΔ⊔≤L")[
   For all $x, y, z : G$,
   $
-    abs((x union.sq y) - (x union.sq z)) <= abs(y - z).
+    abs(x union.sq y - x union.sq z) <= abs(y - z).
   $
 ]
 #proof[
-  Applying @absDeltaJoinR to $y$, $z$ and $x$ gives $abs((y union.sq x) - (z union.sq x)) <= abs(y - z)$, and joins commute.
+  Applying @absDeltaJoinR to $y$, $z$ and $x$ gives $abs(y union.sq x - z union.sq x) <= abs(y - z)$. The conclusion follows because joins commute.
 ]
 
 #lemma(<nonNegAbsEqId>, agda: "0≤→abs≡id")[
   For all $x : G$, if $0 <= x$, then $abs(x) = x$.
 ]
 #proof[
-  By antisymmetry, it suffices to show $x <= abs(x)$ and $abs(x) <= x$. We obtain the first by @leAbs. For the second, we have both $x <= x$ and $-x <= x$. The first follows by reflexivity and the second from $-x <= -0 = 0 <= x$ by @negFlipLe and by assumption. Therefore the join $abs(x) = x union.sq (-x)$ is below $x$.
+  By antisymmetry, it suffices to show $x <= abs(x)$ and $abs(x) <= x$. The first inequality is @leAbs. For the second, we have both $x <= x$ and $-x <= x$. The first follows by reflexivity and the second from $-x <= -0 = 0 <= x$ by @negFlipLe and by assumption. Therefore the join $abs(x) = x union.sq (-x)$ is below $x$.
 ]
 
 #corollary(<absAbs>, agda: "absAbs")[
@@ -235,7 +238,7 @@
 ]
 
 #corollary(<absZero>, agda: "abs0")[
-  $abs(0) = 0$.
+  We have $abs(0) = 0$.
 ]
 #proof[
   We have $0 <= 0$, so @nonNegAbsEqId applies.
@@ -245,7 +248,7 @@
   For all $x, y : G$, $abs(x + y) <= abs(x) + abs(y)$.
 ]
 #proof[
-  The join $abs(x + y) = (x + y) union.sq (-(x + y))$ is below $abs(x) + abs(y)$ if both of its arguments are. First, $x + y <= abs(x) + y <= abs(x) + abs(y)$ by @leAbs and the monotonicity of addition on the right and then on the left. Second, we have $-(x + y) = (-x) + (-y)$ by the abelian group laws, and $(-x) + (-y) <= abs(x) + (-y) <= abs(x) + abs(y)$ from @negLeAbs.
+  To show that the join $abs(x + y) = (x + y) union.sq (-(x + y)) <= abs(x) + abs(y)$, it suffices to show that both $x + y <= abs(x) + abs(y)$ and $-(x + y) <= abs(x) + abs(y)$. First, $x + y <= abs(x) + y <= abs(x) + abs(y)$ by @leAbs and the monotonicity of addition, first on the right and then on the left. Second, we have $-(x + y) = (-x) + (-y)$ by the abelian group laws, and $(-x) + (-y) <= abs(x) + (-y) <= abs(x) + abs(y)$ from @negLeAbs.
 ]
 
 #lemma(<absLeIff>, agda: "abs≤≃")[

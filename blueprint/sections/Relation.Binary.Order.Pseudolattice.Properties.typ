@@ -39,7 +39,7 @@
   For all $x, y, z, w : L$, if $x <= y$ and $z <= w$, then $x union.sq z <= y union.sq w$.
 ]
 #proof[
-  Apply @meetMono in $op(L)$, where the hypotheses become $y <= x$ and $w <= z$ and the meet is $union.sq$. It gives $y union.sq w <= x union.sq z$ in $op(L)$, which is $x union.sq z <= y union.sq w$ in $L$.
+  Apply @meetMono in $op(L)$, where the hypotheses become $y <= x$ and $w <= z$ and the meet is $union.sq$. This gives $y union.sq w <= x union.sq z$ in $op(L)$, which is $x union.sq z <= y union.sq w$ in $L$.
   // TODO: Isn't saying "gives $y union.sq w <= x union.sq z$ in $op(L)$" misleading if we are switching the order but not the meet/join symbol?
 ]
 
@@ -58,13 +58,13 @@
 ]
 ]
 
-#hypotheses[let $L$ and $M$ be lattices and $e colon L -> M$ an order isomorphism (@IsPseudolatticeEquiv)][
+#hypotheses[suppose $L$ and $M$ are lattices and that $e colon L -> M$ is an order isomorphism (@IsPseudolatticeEquiv)][
 
 #lemma(<leEquivFunIffInvEqLe>, agda: "≤equivFun≃invEq≤")[
   For all $x : L$ and $m : M$, $m <= e(x)$ if and only if $e^(-1)(m) <= x$.
 ]
 #proof[
-  We have $e(e^(-1)(m)) = m <= e(x)$, which holds if and only if $e^(-1)(m) <= x$ because $e$ preserves and reflects order.
+  We have $e(e^(-1)(m)) = m <= e(x)$, which holds if and only if $e^(-1)(m) <= x$ since $e$ preserves and reflects order.
 ]
 
 #lemma(<presMeet>, agda: "pres∧")[
@@ -81,7 +81,7 @@
     & <==> m <= e(x) " and " m <= e(y)
     && "by" #ref(<leEquivFunIffInvEqLe>).
   $
-  Thus $e(x inter.sq y)$ satisfies the universal property of the meet of $e(x)$ and $e(y)$ in $M$, and as meets are unique, it follows that $e(x inter.sq y) = e(x) inter.sq e(y)$.
+  This shows that $e(x inter.sq y)$ satisfies the universal property of the meet of $e(x)$ and $e(y)$ in $M$. Since meets are unique, it follows that $e(x inter.sq y) = e(x) inter.sq e(y)$.
 ]
 
 #lemma(<DualPseudolatticeEquiv>, agda: "DualPseudolatticeEquiv")[
@@ -99,4 +99,4 @@
 ]
 ]
 
-Taken together, @presMeet and @presJoin say that an order isomorphism is an isomorphism of lattices in the algebraic sense of a bijection preserving $inter.sq$ and $union.sq$.
+Taken together, @presMeet and @presJoin say that an order isomorphism is an isomorphism of lattices in the algebraic sense of a bijection preserving the meet and and join operators.

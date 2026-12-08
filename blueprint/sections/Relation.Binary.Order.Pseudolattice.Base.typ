@@ -20,8 +20,8 @@ We provide a "smart constructor" for building lattices from posets.
   Then $(P, <=)$ is a lattice with meet $inter.sq$ and join $union.sq$.
 ]
 
-// TODO: Is this inconsistent with the cubical library? It uses contractible fibers as the definition of equivalence and inverses with equal functions (non-pointwise) as the definition of isomorphism, right? What ought we to do in the context of univalent foundations in this case?
+// TODO: Is this inconsistent with the cubical library? It uses contractible fibers as the definition of equivalence and inverses with equal functions (non-pointwise) as the definition of isomorphism, right?
 
 #definition(<IsPseudolatticeEquiv>, agda: "IsPseudolatticeEquiv")[
-  An *order isomorphism* between lattices $(L, <=)$ and $(M, <=)$ is an equivalence $e colon L -> M$ such that $x <= y$ if and only if $e(x) <= e(y)$ for all $x, y : L$.
+  An *order isomorphism* between lattices $(L, <=)$ and $(M, <=)$ is an equivalence $e colon L -> M$ such that, for all $x, y : L$, we have $x <= y$ if and only if $e(x) <= e(y)$.
 ]

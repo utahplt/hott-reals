@@ -11,5 +11,5 @@
   - Both orders are compatible with addition: $x <= y$ implies $x + z <= y + z$, and likewise for $<$. Moreover, if $0 < x + y$ then $0 < x$ or $0 < y$.
   Monotonicity is only required on the right; the left versions follow from commutativity.
 
-  Classically, these are the totally ordered abelian groups. With excluded middle, the axiom $x <= y <==> not (y < x)$ implies strong totality of $<=$. The lattice operations are specified as data because the order is not necessarily decidable, similarly to the ordered fields of #cite-p(<univalentfoundationsprogram2013>)[Definition 11.2.7].
+  Classically, these are the totally ordered abelian groups. With excluded middle, the axiom $x <= y <==> not (y < x)$ implies the strong totality of $<=$. The lattice operations are specified as data because the order is not necessarily decidable, similarly to the ordered fields of #cite-p(<univalentfoundationsprogram2013>)[Definition 11.2.7].
 ]

@@ -4,14 +4,13 @@
 == `Relation.Binary.Order.Pseudolattice.Properties`
 
 // TODO def. 1.1:
-Throughout this section, let $(L, <=)$ and $(M, <=)$ be lattices (@IsPseudolattice).
 
 #definition(<DualPseudolattice>, agda: "DualPseudolattice")[
-  The *dual* $op(L)$ of $L$ is the set $L$ with its order reversed. That is, $x <= y$ in $op(L)$ if and only if $y <= x$ in $L$. It is again a lattice, in which the meet is the join $union.sq$ of $L$ and the join is the meet $inter.sq$ of $L$.
+  The *dual* $op(L)$ of a lattice $L$ (@IsPseudolattice) is the set $L$ with its order reversed. That is, $x <= y$ in $op(L)$ if and only if $y <= x$ in $L$. It is again a lattice, in which the meet is the join $union.sq$ of $L$ and the join is the meet $inter.sq$ of $L$.
 ]
 
 #lemma(<meetMono>, agda: "∧Mono")[
-  If $x <= y$ and $z <= w$, then $x inter.sq z <= y inter.sq w$.
+  Let $L$ be a lattice. For all $x, y, z, w : L$, if $x <= y$ and $z <= w$, then $x inter.sq z <= y inter.sq w$.
 ]
 #proof[
   We have $x inter.sq z <= x <= y$, since $x inter.sq z$ is a lower bound of $x$ and $x <= y$ holds by assumption. Likewise, we have $x inter.sq z <= z <= w$. Therefore, $x inter.sq z$ is a lower bound of both $y$ and $w$, and hence lies below their greatest lower bound:
@@ -21,21 +20,21 @@ Throughout this section, let $(L, <=)$ and $(M, <=)$ be lattices (@IsPseudolatti
 ]
 
 #corollary(<meetMonoR>, agda: "∧MonoR")[
-  If $x <= y$, then $x inter.sq z <= y inter.sq z$.
+  Let $L$ be a lattice. For all $x, y, z : L$, if $x <= y$, then $x inter.sq z <= y inter.sq z$.
 ]
 #proof[
   Apply @meetMono with $z <= z$.
 ]
 
 #corollary(<meetMonoL>, agda: "∧MonoL")[
-  If $x <= y$, then $z inter.sq x <= z inter.sq y$.
+  Let $L$ be a lattice. For all $x, y, z : L$, if $x <= y$, then $z inter.sq x <= z inter.sq y$.
 ]
 #proof[
   Apply @meetMono with $z <= z$.
 ]
 
 #lemma(<joinMono>, agda: "∨Mono")[
-  If $x <= y$ and $z <= w$, then $x union.sq z <= y union.sq w$.
+  Let $L$ be a lattice. For all $x, y, z, w : L$, if $x <= y$ and $z <= w$, then $x union.sq z <= y union.sq w$.
 ]
 #proof[
   Apply @meetMono in $op(L)$, where the hypotheses become $y <= x$ and $w <= z$ and the meet is $union.sq$. It gives $y union.sq w <= x union.sq z$ in $op(L)$, which is $x union.sq z <= y union.sq w$ in $L$.
@@ -43,28 +42,28 @@ Throughout this section, let $(L, <=)$ and $(M, <=)$ be lattices (@IsPseudolatti
 ]
 
 #corollary(<joinMonoR>, agda: "∨MonoR")[
-  If $x <= y$, then $x union.sq z <= y union.sq z$.
+  Let $L$ be a lattice. For all $x, y, z : L$, if $x <= y$, then $x union.sq z <= y union.sq z$.
 ]
 #proof[
   Apply @joinMono with $z <= z$.
 ]
 
 #corollary(<joinMonoL>, agda: "∨MonoL")[
-  If $x <= y$, then $z union.sq x <= z union.sq y$.
+  Let $L$ be a lattice. For all $x, y, z : L$, if $x <= y$, then $z union.sq x <= z union.sq y$.
 ]
 #proof[
   Apply @joinMono with $z <= z$.
 ]
 
 #lemma(<leEquivFunIffInvEqLe>, agda: "≤equivFun≃invEq≤")[
-  If $e colon L -> M$ is an order isomorphism (@IsPseudolatticeEquiv), then for all $x : L$ and $m : M$, $m <= e(x)$ if and only if $e^(-1)(m) <= x$.
+  Let $L$ and $M$ be lattices and $e colon L -> M$ an order isomorphism (@IsPseudolatticeEquiv). For all $x : L$ and $m : M$, $m <= e(x)$ if and only if $e^(-1)(m) <= x$.
 ]
 #proof[
   We have $e(e^(-1)(m)) = m <= e(x)$, which holds if and only if $e^(-1)(m) <= x$ because $e$ preserves and reflects order.
 ]
 
 #lemma(<presMeet>, agda: "pres∧")[
-  If $e colon L -> M$ is an order isomorphism, then $e(x inter.sq y) = e(x) inter.sq e(y)$ for all $x, y : L$.
+  Let $L$ and $M$ be lattices and $e colon L -> M$ an order isomorphism. For all $x, y : L$, $e(x inter.sq y) = e(x) inter.sq e(y)$.
 ]
 #proof[
   For all $m : M$,
@@ -81,14 +80,14 @@ Throughout this section, let $(L, <=)$ and $(M, <=)$ be lattices (@IsPseudolatti
 ]
 
 #lemma(<DualPseudolatticeEquiv>, agda: "DualPseudolatticeEquiv")[
-  If $e colon L -> M$ is an order isomorphism, then so is $e colon op(L) -> op(M)$.
+  Let $L$ and $M$ be lattices and $e colon L -> M$ an order isomorphism. Then $e colon op(L) -> op(M)$ is an order isomorphism too.
 ]
 #proof[
   For $x, y : L$, $x <= y$ in $op(L)$ means $y <= x$, which holds if and only if $e(y) <= e(x)$, that is, $e(x) <= e(y)$ in $op(M)$.
 ]
 
 #lemma(<presJoin>, agda: "pres∨")[
-  If $e colon L -> M$ is an order isomorphism, then $e(x union.sq y) = e(x) union.sq e(y)$ for all $x, y : L$.
+  Let $L$ and $M$ be lattices and $e colon L -> M$ an order isomorphism. For all $x, y : L$, $e(x union.sq y) = e(x) union.sq e(y)$.
 ]
 #proof[
   Apply @presMeet to $e colon op(L) -> op(M)$, which is an order isomorphism by @DualPseudolatticeEquiv. Meets in $op(L)$ and $op(M)$ are joins in $L$ and $M$, so the result reads $e(x union.sq y) = e(x) union.sq e(y)$.

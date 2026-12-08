@@ -3,8 +3,10 @@
 
 == `Algebra.OrderedAbGroup.Properties`
 
+For #statement-range(<plusEquivR>, <negJoin>), let $G$ be an ordered abelian group (@IsOrderedAbGroup).
+
 #lemma(<plusEquivR>, agda: "+PseudolatticeEquivR")[
-  Let $G$ be an ordered abelian group. For every $z : G$, the map $x |-> x + z colon G -> G$ which translates by $z$ is an order automorphism (@IsPseudolatticeEquiv).
+  For every $z : G$, the map $x |-> x + z colon G -> G$ which translates by $z$ is an order automorphism (@IsPseudolatticeEquiv).
 ]
 #proof[
   We show that $x |-> x + z$ has an inverse, is monotone, and reflects order. Its inverse is $x |-> x - z$, because $G$ is an abelian group under addition, and hence
@@ -20,49 +22,49 @@
 ]
 
 #corollary(<meetTranslate>, agda: "+DistL⊓")[
-  Let $G$ be an ordered abelian group. For all $x, y, z : G$, $(x inter.sq y) + z = (x + z) inter.sq (y + z)$.
+  For all $x, y, z : G$, $(x inter.sq y) + z = (x + z) inter.sq (y + z)$.
 ]
 #proof[
   By @plusEquivR, $x |-> x + z$ is an order isomorphism, so it preserves meets by @presMeet.
 ]
 
 #corollary(<joinTranslate>, agda: "+DistL⊔")[
-  Let $G$ be an ordered abelian group. For all $x, y, z : G$, $(x union.sq y) + z = (x + z) union.sq (y + z)$.
+  For all $x, y, z : G$, $(x union.sq y) + z = (x + z) union.sq (y + z)$.
 ]
 #proof[
   By @plusEquivR, $x |-> x + z$ is an order isomorphism, so it preserves joins by @presJoin.
 ]
 
 #lemma(<plusCancelRLe>, agda: "+CancelR≤")[
-  Let $G$ be an ordered abelian group. Addition on the right reflects order. For all $x, y, z : G$, if $x + z <= y + z$, then $x <= y$.
+  Addition on the right reflects order. For all $x, y, z : G$, if $x + z <= y + z$, then $x <= y$.
 ]
 #proof[
   Adding $-z$ on the right (@IsOrderedAbGroup) gives $(x + z) - z <= (y + z) - z$, and by the abelian group laws $(x + z) - z = x$ and $(y + z) - z = y$.
 ]
 
 #lemma(<plusCancelRLt>, agda: "+CancelR<")[
-  Let $G$ be an ordered abelian group. Addition on the right reflects strict order. For all $x, y, z : G$, if $x + z < y + z$, then $x < y$.
+  Addition on the right reflects strict order. For all $x, y, z : G$, if $x + z < y + z$, then $x < y$.
 ]
 #proof[
   As in the proof of @plusCancelRLe, with strict monotonicity of addition (@IsOrderedAbGroup) in place of monotonicity.
 ]
 
 #lemma(<negFlipLe>, agda: "-Flip≤")[
-  Let $G$ be an ordered abelian group. For all $x, y : G$, if $x <= y$, then $-y <= -x$.
+  For all $x, y : G$, if $x <= y$, then $-y <= -x$.
 ]
 #proof[
   Adding $-x - y$ on the right gives $x + (-x - y) <= y + (-x - y)$, and by the abelian group laws $x + (-x - y) = -y$ and $y + (-x - y) = -x$.
 ]
 
 #lemma(<negFlipLt>, agda: "-Flip<")[
-  Let $G$ be an ordered abelian group. For all $x, y : G$, if $x < y$, then $-y < -x$.
+  For all $x, y : G$, if $x < y$, then $-y < -x$.
 ]
 #proof[
   As in the proof of @negFlipLe, with strict monotonicity of addition (@IsOrderedAbGroup) in place of monotonicity.
 ]
 
 #lemma(<negPseudolatticeEquiv>, agda: "-PseudolatticeEquiv")[
-  Let $G$ be an ordered abelian group. Negation $x |-> -x$ is an order isomorphism $G -> op(G)$ from $G$ to its dual (@DualPseudolattice).
+  Negation $x |-> -x$ is an order isomorphism $G -> op(G)$ from $G$ to its dual (@DualPseudolattice).
 ]
 #proof[
   We show that negation has an inverse, is monotone, and reflects order. It is its own inverse, since $-(-x) = x$. It is monotone as a map $G -> op(G)$: if $x <= y$, then $-y <= -x$ in $G$ (@negFlipLe), which is $-x <= -y$ in $op(G)$. Its inverse is monotone as a map $op(G) -> G$: if $x <= y$ in $op(G)$, then $y <= x$ in $G$, and negation gives $-x <= -y$ in $G$. Monotonicity of the inverse is order reflection of the original, as in @plusEquivR.
@@ -70,7 +72,7 @@
 ]
 
 #corollary(<negMeet>, agda: "-⊓")[
-  Let $G$ be an ordered abelian group. For all $x, y : G$, $-(x inter.sq y) = (-x) union.sq (-y)$.
+  For all $x, y : G$, $-(x inter.sq y) = (-x) union.sq (-y)$.
 ]
 #proof[
   Apply @presMeet to negation $e colon G -> op(G)$, an order isomorphism by @negPseudolatticeEquiv. This gives
@@ -81,7 +83,7 @@
 ]
 
 #corollary(<negJoin>, agda: "-⊔")[
-  Let $G$ be an ordered abelian group. For all $x, y : G$, $-(x union.sq y) = (-x) inter.sq (-y)$.
+  For all $x, y : G$, $-(x union.sq y) = (-x) inter.sq (-y)$.
 ]
 #proof[
   Apply @presJoin to negation $e colon G -> op(G)$, an order isomorphism by @negPseudolatticeEquiv. This gives
@@ -92,25 +94,27 @@
 ]
 
 #definition(<abs>, agda: "abs")[
-  Let $G$ be an ordered abelian group. The *absolute value* of $z : G$ is $abs(z) := z union.sq (-z)$.
+  The *absolute value* of an element $z : G$ of an ordered abelian group $G$ is $abs(z) := z union.sq (-z)$.
 ]
 
+For #statement-range(<leAbs>, <absLtNegLt>), let $G$ be an ordered abelian group.
+
 #lemma(<leAbs>, agda: "≤abs")[
-  Let $G$ be an ordered abelian group. For all $z : G$, $z <= abs(z)$.
+  For all $z : G$, $z <= abs(z)$.
 ]
 #proof[
   This is just the claim that $z$ is below its join with $-z$.
 ]
 
 #lemma(<negLeAbs>, agda: "-≤abs")[
-  Let $G$ be an ordered abelian group. For all $z : G$, $-z <= abs(z)$.
+  For all $z : G$, $-z <= abs(z)$.
 ]
 #proof[
   This is just the claim that $-z$ is below its join with $z$.
 ]
 
 #lemma(<absNonNeg>, agda: "0≤abs")[
-  Let $G$ be an ordered abelian group. For all $z : G$, $0 <= abs(z)$.
+  For all $z : G$, $0 <= abs(z)$.
 ]
 #proof[
   By @IsOrderedAbGroup, $0 <= abs(z)$ if and only if not $abs(z) < 0$, so suppose $abs(z) < 0$. Then $-0 < -abs(z)$ by @negFlipLt, $-abs(z) <= -z$ by @negFlipLe applied to @leAbs, and $-z <= abs(z)$ by @negLeAbs. Since $-0 = 0$, this reads
@@ -121,7 +125,7 @@
 ]
 
 #lemma(<absNeg>, agda: "abs-")[
-  Let $G$ be an ordered abelian group. For all $x : G$, $abs(-x) = abs(x)$.
+  For all $x : G$, $abs(-x) = abs(x)$.
 ]
 #proof[
   We compute
@@ -132,7 +136,7 @@
 ]
 
 #lemma(<absSubComm>, agda: "abs-Comm")[
-  Let $G$ be an ordered abelian group. For all $x, y : G$, $abs(x - y) = abs(y - x)$.
+  For all $x, y : G$, $abs(x - y) = abs(y - x)$.
 ]
 #proof[
   We compute
@@ -145,7 +149,7 @@
 ]
 
 #lemma(<absDeltaLtLtPlus>, agda: "absΔ<→<+")[
-  Let $G$ be an ordered abelian group. For all $x, y, z : G$, if $abs(x - y) < z$, then $y < x + z$.
+  For all $x, y, z : G$, if $abs(x - y) < z$, then $y < x + z$.
 ]
 #proof[
   Since $-(x - y) <= abs(x - y)$, we have
@@ -155,7 +159,7 @@
 ]
 
 #lemma(<absDeltaMeetR>, agda: "absΔ⊓≤R")[
-  Let $G$ be an ordered abelian group. For all $x, y, z : G$,
+  For all $x, y, z : G$,
   $
     abs((x inter.sq z) - (y inter.sq z)) <= abs(x - y).
   $
@@ -172,7 +176,7 @@
 ]
 
 #corollary(<absDeltaMeetL>, agda: "absΔ⊓≤L")[
-  Let $G$ be an ordered abelian group. For all $x, y, z : G$,
+  For all $x, y, z : G$,
   $
     abs((x inter.sq y) - (x inter.sq z)) <= abs(y - z).
   $
@@ -182,7 +186,7 @@
 ]
 
 #corollary(<absDeltaJoinR>, agda: "absΔ⊔≤R")[
-  Let $G$ be an ordered abelian group. For all $x, y, z : G$,
+  For all $x, y, z : G$,
   $
     abs((x union.sq z) - (y union.sq z)) <= abs(x - y).
   $
@@ -206,7 +210,7 @@
 ]
 
 #corollary(<absDeltaJoinL>, agda: "absΔ⊔≤L")[
-  Let $G$ be an ordered abelian group. For all $x, y, z : G$,
+  For all $x, y, z : G$,
   $
     abs((x union.sq y) - (x union.sq z)) <= abs(y - z).
   $
@@ -216,42 +220,42 @@
 ]
 
 #lemma(<nonNegAbsEqId>, agda: "0≤→abs≡id")[
-  Let $G$ be an ordered abelian group. For all $x : G$, if $0 <= x$, then $abs(x) = x$.
+  For all $x : G$, if $0 <= x$, then $abs(x) = x$.
 ]
 #proof[
   By antisymmetry, it suffices to show $x <= abs(x)$ and $abs(x) <= x$. We obtain the first by @leAbs. For the second, we have both $x <= x$ and $-x <= x$. The first follows by reflexivity and the second from $-x <= -0 = 0 <= x$ by @negFlipLe and by assumption. Therefore the join $abs(x) = x union.sq (-x)$ is below $x$.
 ]
 
 #corollary(<absAbs>, agda: "absAbs")[
-  Let $G$ be an ordered abelian group. For all $x : G$, $abs(abs(x)) = abs(x)$.
+  For all $x : G$, $abs(abs(x)) = abs(x)$.
 ]
 #proof[
   We have $0 <= abs(x)$ by @absNonNeg, so @nonNegAbsEqId applies to $abs(x)$.
 ]
 
 #corollary(<absZero>, agda: "abs0")[
-  Let $G$ be an ordered abelian group. Then $abs(0) = 0$.
+  $abs(0) = 0$.
 ]
 #proof[
   We have $0 <= 0$, so @nonNegAbsEqId applies.
 ]
 
 #lemma(<triangleLe>, agda: "▵≤")[
-  Let $G$ be an ordered abelian group. For all $x, y : G$, $abs(x + y) <= abs(x) + abs(y)$.
+  For all $x, y : G$, $abs(x + y) <= abs(x) + abs(y)$.
 ]
 #proof[
   The join $abs(x + y) = (x + y) union.sq (-(x + y))$ is below $abs(x) + abs(y)$ if both of its arguments are. First, $x + y <= abs(x) + y <= abs(x) + abs(y)$ by @leAbs and the monotonicity of addition on the right and then on the left. Second, we have $-(x + y) = (-x) + (-y)$ by the abelian group laws, and $(-x) + (-y) <= abs(x) + (-y) <= abs(x) + abs(y)$ from @negLeAbs.
 ]
 
 #lemma(<absLeIff>, agda: "abs≤≃")[
-  Let $G$ be an ordered abelian group. For all $x, y : G$, $abs(x) <= y$ if and only if $x <= y$ and $-x <= y$.
+  For all $x, y : G$, $abs(x) <= y$ if and only if $x <= y$ and $-x <= y$.
 ]
 #proof[
   By definition, $abs(x) = x union.sq (-x)$, and a join is below $y$ if and only if both of its arguments are below $y$ (@IsPseudolattice).
 ]
 
 #lemma(<absDeltaAbsLe>, agda: "absΔabs≤")[
-  Let $G$ be an ordered abelian group. For all $x, y : G$, $abs(abs(x) - abs(y)) <= abs(x - y)$.
+  For all $x, y : G$, $abs(abs(x) - abs(y)) <= abs(x - y)$.
 ]
 #proof[
   By @absLeIff, it suffices to show $abs(x) - abs(y) <= abs(x - y)$ and $-(abs(x) - abs(y)) <= abs(x - y)$. For the first, we have
@@ -269,14 +273,14 @@
 ]
 
 #corollary(<absLtLt>, agda: "abs<→<")[
-  Let $G$ be an ordered abelian group. For all $x, y : G$, if $abs(x) < y$, then $x < y$.
+  For all $x, y : G$, if $abs(x) < y$, then $x < y$.
 ]
 #proof[
   We have $x <= abs(x) < y$ (@leAbs).
 ]
 
 #corollary(<absLtNegLt>, agda: "abs<→-<")[
-  Let $G$ be an ordered abelian group. For all $x, y : G$, if $abs(x) < y$, then $-y < x$.
+  For all $x, y : G$, if $abs(x) < y$, then $-y < x$.
 ]
 #proof[
   We have $-x <= abs(x) < y$ (@negLeAbs), which gives $-x < y$, and then @negFlipLt gives $-y < -(-x) = x$.

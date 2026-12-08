@@ -74,3 +74,7 @@
   show statement-figure: show-statement
   document
 }
+
+// "Statements 2.1 to 2.11", for a hypothesis that scopes over a run of
+// statements.
+#let statement-range(first, last) = [Statements #ref(first, supplement: none) to #ref(last, supplement: none)]

@@ -23,7 +23,7 @@ Right now, the content is just enough to get started:
 
 | Library                 | Depends on         | Contents                                                |
 |-------------------------|--------------------|---------------------------------------------------------|
-| `hott-reals-order`      | utahplt/cubical    | ordered abelian groups, lattice and ordered ring lemmas |
+| `hott-reals-order`      | utahplt/cubical    | ordered commutative ring lemmas                         |
 | `hott-reals-completion` | utahplt/cubical    | the completion of a premetric space                     |
 | `hott-reals`            | `hott-reals-order` | the main library                                        |
 
@@ -75,10 +75,11 @@ Editors:
 Development
 ---
 
-Ultimately, our goal is to get much of this content merged into [agda/cubical](https://github.com/agda/cubical). However, it is too much for one PR, so the plan is to develop the content here and then make small, incremental PRs to cubical. The two most recently open PRs have been merged:
+Ultimately, our goal is to get much of this content merged into [agda/cubical](https://github.com/agda/cubical). However, it is too much for one PR, so the plan is to develop the content here and then make small, incremental PRs to cubical. Our PRs so far:
 
-- https://github.com/agda/cubical/pull/1331: Heyting, ordered, and Archimedean fields
-- https://github.com/agda/cubical/pull/1333: Positive rationals and premetric spaces
+- https://github.com/agda/cubical/pull/1331: Heyting, ordered, and Archimedean fields (merged)
+- https://github.com/agda/cubical/pull/1333: Positive rationals and premetric spaces (merged)
+- https://github.com/agda/cubical/pull/1345: Ordered abelian groups (open)
 
 The libraries here depend on a fork of cubical, [`utahplt/cubical`](https://github.com/utahplt/cubical), with all our open pull requests merged.
 

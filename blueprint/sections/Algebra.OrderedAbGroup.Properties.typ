@@ -210,6 +210,36 @@
 ]
 // TODO
 
+#lemma(<subPosLt>, agda: "subPos<")[
+  For all $x, y : G$, if $0 < y$, then $x - y < x$.
+]
+// TODO
+
+#lemma(<subNonNegLe>, agda: "subNonNeg≤")[
+  For all $x, y : G$, if $0 <= y$, then $x - y <= x$.
+]
+// TODO
+
+#lemma(<subSwapLeL>, agda: "-swap≤L")[
+  For all $x, y, z : G$, if $x - y <= z$, then $x - z <= y$.
+]
+// TODO
+
+#lemma(<subSwapLtL>, agda: "-swap<L")[
+  For all $x, y, z : G$, if $x - y < z$, then $x - z < y$.
+]
+// TODO
+
+#lemma(<subSwapLeR>, agda: "-swap≤R")[
+  For all $x, y, z : G$, if $x <= y - z$, then $z <= y - x$.
+]
+// TODO
+
+#lemma(<subSwapLtR>, agda: "-swap<R")[
+  For all $x, y, z : G$, if $x < y - z$, then $z < y - x$.
+]
+// TODO
+
 #lemma(<negPseudolatticeEquiv>, agda: "-PseudolatticeEquiv")[
   Negation $x |-> -x$ is an order isomorphism $G -> op(G)$ from $G$ to its dual (@DualPseudolattice).
 ]
@@ -271,7 +301,7 @@
   This is just the claim that $-z$ is below its join with $z$.
 ]
 
-#corollary(<absLtNegLt>, agda: "abs<→-<")[
+#corollary(<absLtNegLt>, agda: "abs<→>-")[
   For all $x, y : G$, if $abs(x) < y$, then $-y < x$.
 ]
 #proof[
@@ -323,7 +353,15 @@
   $
 ]
 
-#lemma(<absDeltaMeetR>, agda: "absΔ⊓≤R")[
+#lemma(<deltaMeetRLeAbsDelta>, agda: "Δ⊓R≤∣Δ∣")[
+  For all $a, b, z : G$,
+  $
+    (a inter.sq z) - (b inter.sq z) <= abs(a - b).
+  $
+]
+// TODO
+
+#lemma(<absDeltaMeetR>, agda: "∣Δ⊓R∣≤∣Δ∣")[
   For all $x, y, z : G$,
   $
     abs(x inter.sq z - y inter.sq z) <= abs(x - y).
@@ -340,7 +378,15 @@
   $
 ]
 
-#corollary(<absDeltaMeetL>, agda: "absΔ⊓≤L")[
+#corollary(<deltaMeetLLeAbsDelta>, agda: "Δ⊓L≤∣Δ∣")[
+  For all $x, y, z : G$,
+  $
+    (x inter.sq y) - (x inter.sq z) <= abs(y - z).
+  $
+]
+// TODO
+
+#corollary(<absDeltaMeetL>, agda: "∣Δ⊓L∣≤∣Δ∣")[
   For all $x, y, z : G$,
   $
     abs(x inter.sq y - x inter.sq z) <= abs(y - z).
@@ -350,7 +396,7 @@
   Apply @absDeltaMeetR to $y$, $z$, $x$ and commute both meets.
 ]
 
-#corollary(<absDeltaJoinR>, agda: "absΔ⊔≤R")[
+#corollary(<absDeltaJoinR>, agda: "∣Δ⊔R∣≤∣Δ∣")[
   For all $x, y, z : G$,
   $
     abs(x union.sq z - y union.sq z) <= abs(x - y).
@@ -374,7 +420,23 @@
   $
 ]
 
-#corollary(<absDeltaJoinL>, agda: "absΔ⊔≤L")[
+#corollary(<deltaJoinRLeAbsDelta>, agda: "Δ⊔R≤∣Δ∣")[
+  For all $x, y, z : G$,
+  $
+    (x union.sq z) - (y union.sq z) <= abs(x - y).
+  $
+]
+// TODO
+
+#corollary(<deltaJoinLLeAbsDelta>, agda: "Δ⊔L≤∣Δ∣")[
+  For all $x, y, z : G$,
+  $
+    (x union.sq y) - (x union.sq z) <= abs(y - z).
+  $
+]
+// TODO
+
+#corollary(<absDeltaJoinL>, agda: "∣Δ⊔L∣≤∣Δ∣")[
   For all $x, y, z : G$,
   $
     abs(x union.sq y - x union.sq z) <= abs(y - z).
@@ -430,7 +492,7 @@
 ]
 // TODO
 
-#lemma(<triangleLe>, agda: "▵≤")[
+#lemma(<triangleLe>, agda: "triangularInequality")[
   For all $x, y : G$, $abs(x + y) <= abs(x) + abs(y)$.
 ]
 #proof[
@@ -450,7 +512,12 @@
   By definition, $abs(x) = x union.sq (-x)$, and a join is below $y$ if and only if both of its arguments are below $y$ (@IsPseudolattice).
 ]
 
-#lemma(<absDeltaAbsLe>, agda: "absΔabs≤")[
+#lemma(<deltaAbsLeAbsDelta>, agda: "Δabs≤absΔ")[
+  For all $a, b : G$, $abs(a) - abs(b) <= abs(a - b)$.
+]
+// TODO
+
+#lemma(<absDeltaAbsLe>, agda: "absΔabs≤absΔ")[
   For all $x, y : G$, $abs(abs(x) - abs(y)) <= abs(x - y)$.
 ]
 #proof[

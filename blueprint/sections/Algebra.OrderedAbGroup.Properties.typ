@@ -110,11 +110,25 @@
   This is just the claim that $z$ is below its join with $-z$.
 ]
 
+#corollary(<absLtLt>, agda: "abs<→<")[
+  For all $x, y : G$, if $abs(x) < y$, then $x < y$.
+]
+#proof[
+  We have $x <= abs(x) < y$ (@leAbs).
+]
+
 #lemma(<negLeAbs>, agda: "-≤abs")[
   For all $z : G$, $-z <= abs(z)$.
 ]
 #proof[
   This is just the claim that $-z$ is below its join with $z$.
+]
+
+#corollary(<absLtNegLt>, agda: "abs<→-<")[
+  For all $x, y : G$, if $abs(x) < y$, then $-y < x$.
+]
+#proof[
+  We have $-x <= abs(x) < y$ (@negLeAbs), which gives $-x < y$, and then @negFlipLt gives $-y < -(-x) = x$.
 ]
 
 #lemma(<absNonNeg>, agda: "0≤abs")[
@@ -274,19 +288,5 @@
   $
     -(abs(x) - abs(y)) = abs(y) - abs(x) <= abs(y - x) = abs(x - y).
   $
-]
-
-#corollary(<absLtLt>, agda: "abs<→<")[
-  For all $x, y : G$, if $abs(x) < y$, then $x < y$.
-]
-#proof[
-  We have $x <= abs(x) < y$ (@leAbs).
-]
-
-#corollary(<absLtNegLt>, agda: "abs<→-<")[
-  For all $x, y : G$, if $abs(x) < y$, then $-y < x$.
-]
-#proof[
-  We have $-x <= abs(x) < y$ (@negLeAbs), which gives $-x < y$, and then @negFlipLt gives $-y < -(-x) = x$.
 ]
 ]

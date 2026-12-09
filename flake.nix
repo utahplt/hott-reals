@@ -50,7 +50,9 @@
             checks = libraries // { inherit (pkgs) agdai; };
 
             devShells.default = pkgs.mkShell {
-              buildInputs = [ pkgs.agda.unwrapped pkgs.agdai ];
+              buildInputs = [ pkgs.agda.unwrapped pkgs.agdai pkgs.typst ];
+              TYPST_FONT_PATHS = "${pkgs.julia-mono}/share/fonts";
+              TYPST_IGNORE_SYSTEM_FONTS = "true";
               shellHook = ''
                 root=$(git rev-parse --show-toplevel)
                 export AGDA_DIR="$root/.agda"

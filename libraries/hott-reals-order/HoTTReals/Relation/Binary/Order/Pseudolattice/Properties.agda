@@ -6,6 +6,8 @@ open import Cubical.Foundations.Function
 open import Cubical.Foundations.Structure
 open import Cubical.Foundations.Transport
 
+open import Cubical.Data.Sigma
+
 open import Cubical.Relation.Binary.Order.Pseudolattice.Base
 open import Cubical.Relation.Binary.Order.Pseudolattice.Properties
   using (DualPseudolattice)
@@ -48,29 +50,38 @@ module _
     module M = PseudolatticeStr (M≤ .snd)
     module ML = PseudolatticeProperties.MeetProperties L≤
     module MM = PseudolatticeProperties.MeetProperties M≤
-    f = equivFun $ e .fst
-    g = invEq $ e .fst
 
-  ≤equivFun≃invEq≤ : {m : ⟨ M≤ ⟩} {x : ⟨ L≤ ⟩} → m M.≤ f x ≃ g m L.≤ x
+  ≤equivFun≃invEq≤ :
+    {m : ⟨ M≤ ⟩} {x : ⟨ L≤ ⟩} →
+    m M.≤ equivFun (e .fst) x ≃ invEq (e .fst) m L.≤ x
   ≤equivFun≃invEq≤ {m} {x} =
     compEquiv
-      ( substEquiv (M._≤ f x) (sym $ secEq (e .fst) m))
-      ( invEquiv $ IsPseudolatticeEquiv.pres≤ (e .snd) (g m) x)
+      ( substEquiv (M._≤ equivFun (e .fst) x) (sym $ secEq (e .fst) m))
+      ( invEquiv $ IsPseudolatticeEquiv.pres≤ (e .snd) (invEq (e .fst) m) x)
 
-  pres∧ : (a b : ⟨ L≤ ⟩) → f (a L.∧l b) ≡ f a M.∧l f b
+  pres∧ :
+    (a b : ⟨ L≤ ⟩) →
+    equivFun (e .fst) (a L.∧l b) ≡
+    equivFun (e .fst) a M.∧l equivFun (e .fst) b
   pres∧ a b = sym $
     MM.isMeet→≡∧
-      ( f $ a L.∧l b)
-      ( λ m≤a∧b →
-        invEq ≤equivFun≃invEq≤
-          ( equivFun ML.isMeet∧ (equivFun ≤equivFun≃invEq≤ m≤a∧b) .fst))
-      ( λ m≤a∧b →
-        invEq ≤equivFun≃invEq≤
-          ( equivFun ML.isMeet∧ (equivFun ≤equivFun≃invEq≤ m≤a∧b) .snd))
-      ( λ m≤a m≤b →
-        invEq ≤equivFun≃invEq≤
-          ( invEq ML.isMeet∧
-            ( equivFun ≤equivFun≃invEq≤ m≤a , equivFun ≤equivFun≃invEq≤ m≤b)))
+      ( equivFun (e .fst) $ a L.∧l b)
+      ( λ m≤f[a∧b] → equivFun isMeetImage m≤f[a∧b] .fst)
+      ( λ m≤f[a∧b] → equivFun isMeetImage m≤f[a∧b] .snd)
+      ( λ m≤fa m≤fb → invEq isMeetImage (m≤fa , m≤fb))
+    where
+    isMeetImage :
+      {m : ⟨ M≤ ⟩} →
+      m M.≤ equivFun (e .fst) (a L.∧l b) ≃
+      (m M.≤ equivFun (e .fst) a) × (m M.≤ equivFun (e .fst) b)
+    isMeetImage {m} =
+      m M.≤ equivFun (e .fst) (a L.∧l b)
+        ≃⟨ ≤equivFun≃invEq≤ ⟩
+      invEq (e .fst) m L.≤ a L.∧l b
+        ≃⟨ ML.isMeet∧ ⟩
+      (invEq (e .fst) m L.≤ a) × (invEq (e .fst) m L.≤ b)
+        ≃⟨ ≃-× (invEquiv ≤equivFun≃invEq≤) (invEquiv ≤equivFun≃invEq≤) ⟩
+      (m M.≤ equivFun (e .fst) a) × (m M.≤ equivFun (e .fst) b) ■
 
 DualPseudolatticeEquiv :
   {L≤ : Pseudolattice ℓ ℓ'} {M≤ : Pseudolattice ℓ'' ℓ'''} →
@@ -78,7 +89,7 @@ DualPseudolatticeEquiv :
   PseudolatticeEquiv (DualPseudolattice L≤) (DualPseudolattice M≤)
 DualPseudolatticeEquiv e =
   e .fst ,
-    ispseudolatticeequiv (flip $ IsPseudolatticeEquiv.pres≤ $ e .snd)
+  ispseudolatticeequiv (flip $ IsPseudolatticeEquiv.pres≤ $ e .snd)
 
 module _
   {L≤ : Pseudolattice ℓ ℓ'} {M≤ : Pseudolattice ℓ'' ℓ'''}
@@ -87,7 +98,9 @@ module _
   private
     module L = PseudolatticeStr (L≤ .snd)
     module M = PseudolatticeStr (M≤ .snd)
-    f = equivFun $ e .fst
 
-  pres∨ : (a b : ⟨ L≤ ⟩) → f (a L.∨l b) ≡ f a M.∨l f b
+  pres∨ :
+    (a b : ⟨ L≤ ⟩) →
+    equivFun (e .fst) (a L.∨l b) ≡
+    equivFun (e .fst) a M.∨l equivFun (e .fst) b
   pres∨ = pres∧ $ DualPseudolatticeEquiv e

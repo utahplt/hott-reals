@@ -24,6 +24,8 @@
     sections: (
       "Algebra.OrderedAbGroup.Base",
       "Algebra.OrderedAbGroup.Properties",
+      "Algebra.OrderedAbGroup.Instances.Int",
+      "Algebra.OrderedAbGroup.Instances.Rationals",
     ),
   ),
   (

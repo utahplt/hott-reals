@@ -49,11 +49,6 @@
   by the commutative ring laws. Thus, applying @sqInj gives $abs(x dot y) = abs(x) dot abs(y)$.
 ]
 
-// TODO: Name is bad, and why isn't it in the ordered abelian group properties?
-#lemma(<triangleSubLe>, agda: "triangularInequality-")[
-  For all $x, y, z : R$, $abs(x - y) <= abs(x - z) + abs(z - y)$.
-]
-
 #lemma(<selfSeparated>, agda: "selfSeparated")[
   For all $x, y : R$, if $abs(x - y) < z$ for every $z : R$ with $0 < z$, then $x = y$.
 ]

@@ -10,3 +10,5 @@
 #let completion(M) = $frak(C) thin #M$
 
 #let op(P) = $#P^"op"$
+
+#let apart = math.class("relation", sym.hash)

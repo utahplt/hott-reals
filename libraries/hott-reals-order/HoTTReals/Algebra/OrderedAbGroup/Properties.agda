@@ -97,18 +97,18 @@ module _ (G' : OrderedAbGroup ℓ ℓ') where
     +DistL⊔ : (x y z : G) → (x ⊔ y) + z ≡ (x + z) ⊔ (y + z)
     +DistL⊔ x y z = pres∨ (+PseudolatticeEquivR z) x y
 
-    +CancelR≤ : {x y z : G} → x + z ≤ y + z → x ≤ y
-    +CancelR≤ {x} {y} {z} x+z≤y+z =
+    +CancelR≤ : (x y z : G) → x + z ≤ y + z → x ≤ y
+    +CancelR≤ x y z x+z≤y+z =
       subst2 _≤_ (addSubCancelRight x z) (addSubCancelRight y z)
         ( +MonoR≤ (x + z) (y + z) (- z) x+z≤y+z)
 
-    +CancelR< : {x y z : G} → x + z < y + z → x < y
-    +CancelR< {x} {y} {z} x+z<y+z =
+    +CancelR< : (x y z : G) → x + z < y + z → x < y
+    +CancelR< x y z x+z<y+z =
       subst2 _<_ (addSubCancelRight x z) (addSubCancelRight y z)
         ( +MonoR< (x + z) (y + z) (- z) x+z<y+z)
 
-    -Flip≤ : {x y : G} → x ≤ y → - y ≤ - x
-    -Flip≤ {x} {y} x≤y = begin≤
+    -Flip≤ : (x y : G) → x ≤ y → - y ≤ - x
+    -Flip≤ x y x≤y = begin≤
       - y
         ≡→≤⟨ sym $ addNegCancelLeft x (- y) ⟩
       x + (- x - y)
@@ -117,8 +117,8 @@ module _ (G' : OrderedAbGroup ℓ ℓ') where
         ≡→≤⟨ addNegCancelCommAssoc y (- x) ⟩
       - x ◾
 
-    -Flip< : {x y : G} → x < y → - y < - x
-    -Flip< {x} {y} x<y = begin<
+    -Flip< : (x y : G) → x < y → - y < - x
+    -Flip< x y x<y = begin<
       - y
         ≡→≤⟨ sym $ addNegCancelLeft x (- y) ⟩
       x + (- x - y)
@@ -169,8 +169,8 @@ module _ (G' : OrderedAbGroup ℓ ℓ') where
     snd -PseudolatticeEquiv =
       makeIsPseudolatticeEquiv
         ( fst -PseudolatticeEquiv)
-        ( λ x y → -Flip≤ {x} {y})
-        ( λ x y → -Flip≤ {y} {x})
+        ( -Flip≤)
+        ( flip -Flip≤)
 
     -⊓ : (x y : G) → - (x ⊓ y) ≡ (- x) ⊔ (- y)
     -⊓ x y = pres∧ -PseudolatticeEquiv x y
@@ -197,9 +197,9 @@ module _ (G' : OrderedAbGroup ℓ ℓ') where
               0g
                 ≡→≤⟨ sym inv1g ⟩
               - 0g
-                <⟨ -Flip< ∣z∣<0 ⟩
+                <⟨ -Flip< (abs z) 0g ∣z∣<0 ⟩
               - abs z
-                ≤⟨ -Flip≤ $ ≤abs z ⟩
+                ≤⟨ -Flip≤ z (abs z) (≤abs z) ⟩
               - z
                 ≤⟨ -≤abs z ⟩
               abs z
@@ -217,8 +217,8 @@ module _ (G' : OrderedAbGroup ℓ ℓ') where
         ≡⟨ cong₂ _⊔_ (negSub x y) (sym $ negSub y x) ⟩
       (y - x) ⊔ (- (y - x)) ∎
 
-    absΔ<→<+ : {x y z : G} → abs (x - y) < z → y < x + z
-    absΔ<→<+ {x} {y} {z} ∣x-y∣<z = begin<
+    absΔ<→<+ : (x y z : G) → abs (x - y) < z → y < x + z
+    absΔ<→<+ x y z ∣x-y∣<z = begin<
       y
         ≡→≤⟨ sym $ subSubSelf x y ⟩
       x + (- (x - y))
@@ -259,7 +259,7 @@ module _ (G' : OrderedAbGroup ℓ ℓ') where
         subtractNonnegative≤ : z - d ≤ z
         subtractNonnegative≤ = begin≤
           z - d
-            ≤⟨ [ z ]+≤ -Flip≤ (0≤abs $ a - b) ⟩
+            ≤⟨ [ z ]+≤ -Flip≤ 0g (abs $ a - b) (0≤abs $ a - b) ⟩
           z + (- 0g)
             ≡→≤⟨ cong (z +_) inv1g ∙ +IdR z ⟩
           z ◾
@@ -302,19 +302,19 @@ module _ (G' : OrderedAbGroup ℓ ℓ') where
         ( cong₂ _-_ ⊔Comm ⊔Comm)
         ( absΔ⊔≤R y z x)
 
-    0≤→abs≡id : {x : G} → 0g ≤ x → abs x ≡ x
-    0≤→abs≡id {x} 0≤x =
+    0≤→abs≡id : (x : G) → 0g ≤ x → abs x ≡ x
+    0≤→abs≡id x 0≤x =
       is-antisym (abs x) x
         ( ⊔LUB
           ( is-refl x)
-          ( is-trans≤ (- x) 0g x (subst (- x ≤_) inv1g (-Flip≤ 0≤x)) 0≤x))
+          ( is-trans≤ (- x) 0g x (subst (- x ≤_) inv1g (-Flip≤ 0g x 0≤x)) 0≤x))
         ( ≤abs x)
 
     absAbs : (x : G) → abs (abs x) ≡ abs x
-    absAbs x = 0≤→abs≡id $ 0≤abs x
+    absAbs x = 0≤→abs≡id (abs x) $ 0≤abs x
 
     abs0 : abs 0g ≡ 0g
-    abs0 = 0≤→abs≡id (is-refl 0g)
+    abs0 = 0≤→abs≡id 0g (is-refl 0g)
 
     ▵≤ : (x y : G) → abs (x + y) ≤ abs x + abs y
     ▵≤ x y =
@@ -334,13 +334,13 @@ module _ (G' : OrderedAbGroup ℓ ℓ') where
             ≤⟨ [ abs x ]+≤ -≤abs y ⟩
           abs x + abs y ◾)
 
-    abs≤≃ : {x y : G} → (abs x ≤ y) ≃ (x ≤ y) × (- x ≤ y)
-    abs≤≃ {x} {y} = isJoin∨
+    abs≤≃ : (x y : G) → (abs x ≤ y) ≃ (x ≤ y) × (- x ≤ y)
+    abs≤≃ x y = isJoin∨
 
     absΔabs≤ : (x y : G) → abs (abs x - abs y) ≤ abs (x - y)
     absΔabs≤ x y =
       invEq
-        ( abs≤≃ {abs x - abs y} {abs $ x - y})
+        ( abs≤≃ (abs x - abs y) (abs $ x - y))
         ( bound x y ,
           subst2 _≤_ (sym $ negSub (abs x) (abs y)) (abs-Comm y x) (bound y x))
       where
@@ -360,12 +360,12 @@ module _ (G' : OrderedAbGroup ℓ ℓ') where
             ≤⟨ ▵≤ (a - b) b ⟩
           abs (a - b) + abs b ◾
 
-    abs<→< : {x y : G} → abs x < y → x < y
-    abs<→< {x} {y} ∣x∣<y = ≤-<-trans x (abs x) y (≤abs x) ∣x∣<y
+    abs<→< : (x y : G) → abs x < y → x < y
+    abs<→< x y ∣x∣<y = ≤-<-trans x (abs x) y (≤abs x) ∣x∣<y
 
-    abs<→-< : {x y : G} → abs x < y → - y < x
-    abs<→-< {x} {y} ∣x∣<y =
+    abs<→-< : (x y : G) → abs x < y → - y < x
+    abs<→-< x y ∣x∣<y =
       subst
         ( - y <_)
         ( invInv x)
-        ( -Flip< $ ≤-<-trans (- x) (abs x) y (-≤abs x) ∣x∣<y)
+        ( -Flip< (- x) y $ ≤-<-trans (- x) (abs x) y (-≤abs x) ∣x∣<y)

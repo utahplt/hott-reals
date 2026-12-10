@@ -7,9 +7,6 @@ open import Cubical.Foundations.SIP
 open import Cubical.Foundations.Transport
 
 open import Cubical.Algebra.ArchimedeanField
-open import HoTTReals.Algebra.ArchimedeanField.Properties
-open import HoTTReals.Algebra.OrderedAbGroup.Base
-open import HoTTReals.Algebra.OrderedAbGroup.Properties
 
 open import Cubical.Data.Empty as ⊥
 open import Cubical.Data.Rationals.Positive
@@ -37,8 +34,7 @@ module AFSpaceProperties (A : ArchimedeanField ℓA ℓA') where
   private ACR = ArchimedeanField→CommRing A
 
   open ArchimedeanFieldStr (snd A)
-  open ArchimedeanFieldTheory A hiding (abs)
-  open OrderedAbGroupTheory (ArchimedeanField→OrderedAbGroup A)
+  open ArchimedeanFieldTheory A
   open ❒.AFSpace A renaming (ArchimedeanField→PremetricSpace to APrSpace)
   open ❒.AFSpaceProperties A
 

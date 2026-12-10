@@ -5,6 +5,113 @@
 
 #hypotheses[fix an ordered abelian group $G$ (@IsOrderedAbGroup)][
 
+#lemma(<plusRLtReasoning>, agda: "_<+[_]")[
+  For all $x, y, z : G$, if $x < y$, then $x + z < y + z$.
+]
+// TODO
+
+#lemma(<plusLLtReasoning>, agda: "[_]+<_")[
+  For all $x, y, z : G$, if $x < y$, then $z + x < z + y$.
+]
+// TODO
+
+#lemma(<plusRLeReasoning>, agda: "_≤+[_]")[
+  For all $x, y, z : G$, if $x <= y$, then $x + z <= y + z$.
+]
+// TODO
+
+#lemma(<plusLLeReasoning>, agda: "[_]+≤_")[
+  For all $x, y, z : G$, if $x <= y$, then $z + x <= z + y$.
+]
+// TODO
+
+#lemma(<leNotGt>, agda: "≤→¬>")[
+  For all $x, y : G$, if $x <= y$, then not $y < x$.
+]
+// TODO
+
+#lemma(<notLtGe>, agda: "¬<→≥")[
+  For all $x, y : G$, if not $x < y$, then $y <= x$.
+]
+// TODO
+
+#lemma(<geUsingLt>, agda: "≥Using<")[
+  For all $x, y : G$, if $x < y$ implies $y <= x$, then $y <= x$.
+]
+// TODO
+
+#lemma(<plusMonoLLt>, agda: "+MonoL<")[
+  For all $x, y, z : G$, if $x < y$, then $z + x < z + y$.
+]
+// TODO
+
+#lemma(<plusMonoLt>, agda: "+Mono<")[
+  For all $x, y, z, w : G$, if $x < y$ and $z < w$, then $x + z < y + w$.
+]
+// TODO
+
+#lemma(<plusMonoLLe>, agda: "+MonoL≤")[
+  For all $x, y, z : G$, if $x <= y$, then $z + x <= z + y$.
+]
+// TODO
+
+#lemma(<plusMonoLe>, agda: "+Mono≤")[
+  For all $x, y, z, w : G$, if $x <= y$ and $z <= w$, then $x + z <= y + w$.
+]
+// TODO
+
+#lemma(<ltSumLeftPos>, agda: "<SumLeftPos")[
+  For all $x, y : G$, if $0 < y$, then $x < x + y$.
+]
+// TODO
+
+#lemma(<ltSumRightPos>, agda: "<SumRightPos")[
+  For all $x, y : G$, if $0 < y$, then $x < y + x$.
+]
+// TODO
+
+#lemma(<leSumLeftNonNeg>, agda: "≤SumLeftNonNeg")[
+  For all $x, y : G$, if $0 <= y$, then $x <= x + y$.
+]
+// TODO
+
+#lemma(<leSumRightNonNeg>, agda: "≤SumRightNonNeg")[
+  For all $x, y : G$, if $0 <= y$, then $x <= y + x$.
+]
+// TODO
+
+#lemma(<posPlusClosed>, agda: "0<+Closed")[
+  For all $x, y : G$, if $0 < x$ and $0 < y$, then $0 < x + y$.
+]
+// TODO
+
+#lemma(<nonNegPlusClosed>, agda: "0≤+Closed")[
+  For all $x, y : G$, if $0 <= x$ and $0 <= y$, then $0 <= x + y$.
+]
+// TODO
+]
+
+#definition(<apart>, agda: "_#_")[
+  For all ordered abelian groups $G$, two elements $x, y : G$ are *apart*, written $x apart y$, if $x < y$ or $y < x$.
+]
+
+#hypotheses[let $G$ be an ordered abelian group][
+
+#lemma(<isTightApart>, agda: "isTight#")[
+  Apartness is tight. That is, for all $x, y : G$, if not $x apart y$, then $x = y$.
+]
+// TODO
+
+#lemma(<eqNotApart>, agda: "≡→¬#")[
+  For all $x, y : G$, if $x = y$, then not $x apart y$.
+]
+// TODO
+
+#lemma(<isSeparated>, agda: "isSeparated")[
+  For all $x, y : G$, if $not not (x = y)$, then $x = y$.
+]
+// TODO
+
 #lemma(<plusEquivR>, agda: "+PseudolatticeEquivR")[
   For every $z : G$, the map $x |-> x + z colon G -> G$, which translates by $z$, is an order automorphism (@IsPseudolatticeEquiv).
 ]
@@ -62,6 +169,76 @@
 #proof[
   As in the proof of @negFlipLe, with strict monotonicity of addition (@IsOrderedAbGroup) in place of monotonicity.
 ]
+
+#lemma(<posNegNeg>, agda: "0<→-<0")[
+  For all $x : G$, if $0 < x$, then $-x < 0$.
+]
+// TODO
+
+#lemma(<negNegPos>, agda: "<0→0<-")[
+  For all $x : G$, if $x < 0$, then $0 < -x$.
+]
+// TODO
+
+#lemma(<nonNegNegNonPos>, agda: "0≤→-≤0")[
+  For all $x : G$, if $0 <= x$, then $-x <= 0$.
+]
+// TODO
+
+#lemma(<nonPosNegNonNeg>, agda: "≤0→0≤-")[
+  For all $x : G$, if $x <= 0$, then $0 <= -x$.
+]
+// TODO
+
+#lemma(<leNonNegDelta>, agda: "≤→0≤Δ")[
+  For all $x, y : G$, if $x <= y$, then $0 <= y - x$.
+]
+// TODO
+
+#lemma(<nonNegDeltaLe>, agda: "0≤Δ→≤")[
+  For all $x, y : G$, if $0 <= y - x$, then $x <= y$.
+]
+// TODO
+
+#lemma(<ltPosDelta>, agda: "<→0<Δ")[
+  For all $x, y : G$, if $x < y$, then $0 < y - x$.
+]
+// TODO
+
+#lemma(<posDeltaLt>, agda: "0<Δ→<")[
+  For all $x, y : G$, if $0 < y - x$, then $x < y$.
+]
+// TODO
+
+#lemma(<subPosLt>, agda: "subPos<")[
+  For all $x, y : G$, if $0 < y$, then $x - y < x$.
+]
+// TODO
+
+#lemma(<subNonNegLe>, agda: "subNonNeg≤")[
+  For all $x, y : G$, if $0 <= y$, then $x - y <= x$.
+]
+// TODO
+
+#lemma(<subSwapLeL>, agda: "-swap≤L")[
+  For all $x, y, z : G$, if $x - y <= z$, then $x - z <= y$.
+]
+// TODO
+
+#lemma(<subSwapLtL>, agda: "-swap<L")[
+  For all $x, y, z : G$, if $x - y < z$, then $x - z < y$.
+]
+// TODO
+
+#lemma(<subSwapLeR>, agda: "-swap≤R")[
+  For all $x, y, z : G$, if $x <= y - z$, then $z <= y - x$.
+]
+// TODO
+
+#lemma(<subSwapLtR>, agda: "-swap<R")[
+  For all $x, y, z : G$, if $x < y - z$, then $z < y - x$.
+]
+// TODO
 
 #lemma(<negPseudolatticeEquiv>, agda: "-PseudolatticeEquiv")[
   Negation $x |-> -x$ is an order isomorphism $G -> op(G)$ from $G$ to its dual (@DualPseudolattice).
@@ -124,7 +301,7 @@
   This is just the claim that $-z$ is below its join with $z$.
 ]
 
-#corollary(<absLtNegLt>, agda: "abs<→-<")[
+#corollary(<absLtNegLt>, agda: "abs<→>-")[
   For all $x, y : G$, if $abs(x) < y$, then $-y < x$.
 ]
 #proof[
@@ -176,7 +353,15 @@
   $
 ]
 
-#lemma(<absDeltaMeetR>, agda: "absΔ⊓≤R")[
+#lemma(<deltaMeetRLeAbsDelta>, agda: "Δ⊓R≤∣Δ∣")[
+  For all $a, b, z : G$,
+  $
+    (a inter.sq z) - (b inter.sq z) <= abs(a - b).
+  $
+]
+// TODO
+
+#lemma(<absDeltaMeetR>, agda: "∣Δ⊓R∣≤∣Δ∣")[
   For all $x, y, z : G$,
   $
     abs(x inter.sq z - y inter.sq z) <= abs(x - y).
@@ -193,7 +378,15 @@
   $
 ]
 
-#corollary(<absDeltaMeetL>, agda: "absΔ⊓≤L")[
+#corollary(<deltaMeetLLeAbsDelta>, agda: "Δ⊓L≤∣Δ∣")[
+  For all $x, y, z : G$,
+  $
+    (x inter.sq y) - (x inter.sq z) <= abs(y - z).
+  $
+]
+// TODO
+
+#corollary(<absDeltaMeetL>, agda: "∣Δ⊓L∣≤∣Δ∣")[
   For all $x, y, z : G$,
   $
     abs(x inter.sq y - x inter.sq z) <= abs(y - z).
@@ -203,7 +396,7 @@
   Apply @absDeltaMeetR to $y$, $z$, $x$ and commute both meets.
 ]
 
-#corollary(<absDeltaJoinR>, agda: "absΔ⊔≤R")[
+#corollary(<absDeltaJoinR>, agda: "∣Δ⊔R∣≤∣Δ∣")[
   For all $x, y, z : G$,
   $
     abs(x union.sq z - y union.sq z) <= abs(x - y).
@@ -227,7 +420,23 @@
   $
 ]
 
-#corollary(<absDeltaJoinL>, agda: "absΔ⊔≤L")[
+#corollary(<deltaJoinRLeAbsDelta>, agda: "Δ⊔R≤∣Δ∣")[
+  For all $x, y, z : G$,
+  $
+    (x union.sq z) - (y union.sq z) <= abs(x - y).
+  $
+]
+// TODO
+
+#corollary(<deltaJoinLLeAbsDelta>, agda: "Δ⊔L≤∣Δ∣")[
+  For all $x, y, z : G$,
+  $
+    (x union.sq y) - (x union.sq z) <= abs(y - z).
+  $
+]
+// TODO
+
+#corollary(<absDeltaJoinL>, agda: "∣Δ⊔L∣≤∣Δ∣")[
   For all $x, y, z : G$,
   $
     abs(x union.sq y - x union.sq z) <= abs(y - z).
@@ -258,12 +467,43 @@
   We have $0 <= 0$, so @nonNegAbsEqId applies.
 ]
 
-#lemma(<triangleLe>, agda: "▵≤")[
+#lemma(<absLeZeroEqZero>, agda: "abs≤0→≡0")[
+  For all $z : G$, if $abs(z) <= 0$, then $z = 0$.
+]
+// TODO
+
+#lemma(<apartZeroPosAbs>, agda: "#→0<abs")[
+  For all $z : G$, if $z apart 0$, then $0 < abs(z)$.
+]
+// TODO
+
+#lemma(<nonPosAbsEqNeg>, agda: "≤0→abs≡-")[
+  For all $x : G$, if $x <= 0$, then $abs(x) = -x$.
+]
+// TODO
+
+#corollary(<posAbsEqId>, agda: "0<→abs≡id")[
+  For all $x : G$, if $0 < x$, then $abs(x) = x$.
+]
+// TODO
+
+#corollary(<negAbsEqNeg>, agda: "<0→abs≡-")[
+  For all $x : G$, if $x < 0$, then $abs(x) = -x$.
+]
+// TODO
+
+#lemma(<triangleLe>, agda: "triangularInequality")[
   For all $x, y : G$, $abs(x + y) <= abs(x) + abs(y)$.
 ]
 #proof[
   To show that the join $abs(x + y) = (x + y) union.sq (-(x + y)) <= abs(x) + abs(y)$, it suffices to show that both $x + y <= abs(x) + abs(y)$ and $-(x + y) <= abs(x) + abs(y)$. First, $x + y <= abs(x) + y <= abs(x) + abs(y)$ by @leAbs and the monotonicity of addition, first on the right and then on the left. Second, we have $-(x + y) = (-x) + (-y)$ by the abelian group laws, and $(-x) + (-y) <= abs(x) + (-y) <= abs(x) + abs(y)$ from @negLeAbs.
 ]
+
+// TODO: Name is bad, and why isn't it in the ordered abelian group properties?
+#corollary(<triangleSubLe>, agda: "triangularInequality-")[
+  For all $x, y, z : G$, $abs(x - y) <= abs(x - z) + abs(z - y)$.
+]
+// TODO
 
 #lemma(<absLeIff>, agda: "abs≤≃")[
   For all $x, y : G$, $abs(x) <= y$ if and only if $x <= y$ and $-x <= y$.
@@ -272,7 +512,12 @@
   By definition, $abs(x) = x union.sq (-x)$, and a join is below $y$ if and only if both of its arguments are below $y$ (@IsPseudolattice).
 ]
 
-#lemma(<absDeltaAbsLe>, agda: "absΔabs≤")[
+#lemma(<deltaAbsLeAbsDelta>, agda: "Δabs≤absΔ")[
+  For all $a, b : G$, $abs(a) - abs(b) <= abs(a - b)$.
+]
+// TODO
+
+#lemma(<absDeltaAbsLe>, agda: "absΔabs≤absΔ")[
   For all $x, y : G$, $abs(abs(x) - abs(y)) <= abs(x - y)$.
 ]
 #proof[

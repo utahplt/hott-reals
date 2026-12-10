@@ -12,33 +12,11 @@ import Cubical.Algebra.OrderedCommRing.Properties as
 
 open import Cubical.Relation.Binary.Order.Pseudolattice
 
-open import HoTTReals.Algebra.OrderedAbGroup.Base
-
 open import Cubical.Tactics.CommRingSolver
 
 private
   variable
     ℓ ℓ' ℓ<≤ ℓ<≤' : Level
-
-OrderedCommRing→OrderedAbGroup : OrderedCommRing ℓ ℓ' → OrderedAbGroup ℓ ℓ'
-OrderedCommRing→OrderedAbGroup R .fst = R .fst
-OrderedCommRing→OrderedAbGroup R .snd = orderedabgroupstr _ _ _ _ _ OAG
-  where
-  open OrderedCommRingStr (str R)
-
-  OAG : IsOrderedAbGroup 0r _+_ -_ _<_ _≤_
-  OAG =
-    isorderedabgroup
-      ( +IsAbGroup)
-      ( isPseudolattice)
-      ( isStrictOrder)
-      ( <-≤-weaken)
-      ( ≤≃¬>)
-      ( <-≤-trans)
-      ( ≤-<-trans)
-      ( +MonoR≤)
-      ( +MonoR<)
-      ( posSum→pos∨pos)
 
 module _ (R' : OrderedCommRing ℓ ℓ') where
   private

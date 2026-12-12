@@ -66,9 +66,9 @@ module _ (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN
   module Mappingsℭ≡ where
 
     -- Theorem 3.19
-    continuous≡ : (f g : C[ ℭM , N ])
-                → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
-    continuous≡ (f , fc) (g , gc) f∘ι≡g∘ι = Elimℭ-Prop.go e where
+    Cℭ≡ : (f g : C[ ℭM , N ])
+        → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
+    Cℭ≡ (f , fc) (g , gc) f∘ι≡g∘ι = Elimℭ-Prop.go e where
       open PremetricReasoning N
       e : Elimℭ-Prop λ x → f x ≡ g x
       e .funι           = f∘ι≡g∘ι
@@ -86,18 +86,17 @@ module _ (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN
           g (lim x xc)             ≈∎)
       e .is-prop x = N.is-set (f x) (g x)
 
-    uContinuous≡ : (f g : UC[ ℭM , N ])
-                 → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
-    uContinuous≡ f g = continuous≡ (UC→C f) (UC→C g)
+    UCℭ≡ : (f g : UC[ ℭM , N ])
+         → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
+    UCℭ≡ f g = Cℭ≡ (UC→C f) (UC→C g)
 
-    lipschitz≡ : (f g : L[ ℭM , N ])
-               → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
-    lipschitz≡ f g = continuous≡ (L→C f) (L→C g)
+    Lℭ≡ : (f g : L[ ℭM , N ])
+        → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
+    Lℭ≡ f g = Cℭ≡ (L→C f) (L→C g)
 
-    nonExpansive≡ NEℭ≡ : (f g : NE[ ℭM , N ])
-                  → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
-    nonExpansive≡ f g = continuous≡ (NE→C f) (NE→C g)
-    NEℭ≡ = nonExpansive≡
+    NEℭ≡ : (f g : NE[ ℭM , N ])
+         → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
+    NEℭ≡ f g = Cℭ≡ (NE→C f) (NE→C g)
 
   module Liftⁿ (N-com : isComplete N) where
 
@@ -203,7 +202,7 @@ module _ (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN
 
     isPropΣLiftL : (f : L[ M , N ]) → isProp (Σ[ g ∈ L[ ℭM , N  ] ] (fst g ∘ ι ≡ fst f))
     isPropΣLiftL f (g , g∘ι≡f) (h , h∘ι≡f) = Σ≡Prop (λ _ → isSet→ N.is-set _ _) $
-      L≡ $ funExt $ lipschitz≡ g h $ funExt⁻ $ g∘ι≡f ∙ sym h∘ι≡f
+      L≡ $ funExt $ Lℭ≡ g h $ funExt⁻ $ g∘ι≡f ∙ sym h∘ι≡f
 
     ΣLiftL : (f : L[ M , N ]) → Σ[ g ∈ L[ ℭM , N ] ] (fst g ∘ ι ≡ fst f)
     ΣLiftL f = PT.rec (isPropΣLiftL f)

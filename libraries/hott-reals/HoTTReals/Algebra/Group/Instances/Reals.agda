@@ -68,10 +68,10 @@ module GroupℭArchimedeanField (ℓ' : Level) (A : ArchimedeanField ℓ (ℓ-ma
     +ℭIdL = NEℭ≡ [ A.ι 0f ]+ⁿ idⁿ $ cong A.ι ∘ +IdL
 
     +ℭInvL : ∀ x → -ℭ x +ℭ x ≡ A.ι 0f
-    +ℭInvL = lipschitz≡ (∘diagNEᴸ (+ⁿ ∘NE -ⁿ)) (constᴸ _) $ cong A.ι ∘ +InvL
+    +ℭInvL = Lℭ≡ (∘diagNEᴸ (+ⁿ ∘NE -ⁿ)) (constᴸ _) $ cong A.ι ∘ +InvL
 
     +ℭInvR : ∀ x → x +ℭ -ℭ x ≡ A.ι 0f
-    +ℭInvR = lipschitz≡ (∘diagNEᴸ ((flipNE +ⁿ) ∘NE -ⁿ)) (constᴸ _) $ cong A.ι ∘ +InvR
+    +ℭInvR = Lℭ≡ (∘diagNEᴸ ((flipNE +ⁿ) ∘NE -ⁿ)) (constᴸ _) $ cong A.ι ∘ +InvR
 
   open GroupStr
   open IsGroup

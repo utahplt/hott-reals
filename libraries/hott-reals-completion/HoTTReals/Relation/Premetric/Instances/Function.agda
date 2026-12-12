@@ -1,3 +1,4 @@
+{-# OPTIONS -WnoUnsupportedIndexedMatch #-}
 module HoTTReals.Relation.Premetric.Instances.Function where
 
 open import Cubical.Foundations.Prelude
@@ -8,6 +9,8 @@ open import Cubical.Relation.Premetric.Instances.Function
 open import Cubical.Relation.Premetric.Mappings
 
 open import Cubical.Data.Nat
+import Cubical.Data.Rationals as ℚ
+open import Cubical.Data.Rationals.Positive
 open import Cubical.Data.Sigma
 open import Cubical.Data.Vec
 open import Cubical.Data.Vec.NAry
@@ -131,3 +134,38 @@ module _ (n : ℕ) (M : PremetricSpace ℓM ℓM') (N : PremetricSpace ℓN ℓN
 
     go : n AryNE[ M , N ]
     go = makeNAryNE M N n fun ne≈
+
+module _ {M : PremetricSpace ℓM ℓM'} {N : PremetricSpace ℓN ℓN'} where
+  open IsNonExpansive
+  open IsLipschitzWith
+  open MakeNAryNE
+  open FunctionSpace ⟨ M ⟩ N renaming (≈→→pointwise to ptw≈)
+  open PremetricReasoning N
+
+  _$NE₂ : NE[ M , NE[ M , N ]PrSpace ] → ⟨ M ⟩ → ⟨ M ⟩ → ⟨ N ⟩
+  f $NE₂ = fst ∘ fst f
+
+  flipNE : NE[ M , NE[ M , N ]PrSpace ] → NE[ M , NE[ M , N ]PrSpace ]
+  flipNE f = MakeNAryNE.go flipBinaryNE where
+    flipBinaryNE : MakeNAryNE 2 M N
+    flipBinaryNE .fun = flip (fst ∘ fst f)
+    flipBinaryNE .ne≈ .fst x .pres≈ a b ε = flip (ptw≈ _ _ _) x ∘ pres≈ (snd f) a b ε
+    flipBinaryNE .ne≈ .snd (x ∷ [])       = snd (fst f x)
+
+  _[_,-]ⁿ : NE[ M , NE[ M , N ]PrSpace ] → ⟨ M ⟩ → NE[ M , N ]
+  _[_,-]ⁿ = fst
+
+  _[-,_]ⁿ : NE[ M , NE[ M , N ]PrSpace ] → ⟨ M ⟩ → NE[ M , N ]
+  _[-,_]ⁿ = fst ∘ flipNE
+
+  is2Lipschitz∘diagNE : (f : 2 AryNE[ M , N ])
+                      → IsLipschitzWith (snd M) (∘diag (f $NE₂)) (snd N) 2
+  is2Lipschitz∘diagNE f .pres≈ x y ε x≈[ε]y =
+    begin≈[ 2 ·₊ ε ]⟨ sym $ ℚ.·DistR+ 1 1 ⟨ ε ⟩₊ ∙ cong (∘diag ℚ._+_) (ℚ.·IdL ⟨ ε ⟩₊) ⟩
+    (f $NE₂) x x ≈[ ε ]⟨ pres≈ (snd (f [ x ,-]ⁿ)) x y ε x≈[ε]y ⟩
+    (f $NE₂) x y ≈[ ε ]⟨ pres≈ (snd (f [-, y ]ⁿ)) x y ε x≈[ε]y ⟩
+    (f $NE₂) y y ≈∎
+
+  ∘diagNEᴸ : NE[ M , NE[ M , N ]PrSpace ] → L[ M , N ]
+  fst (∘diagNEᴸ f) = ∘diag (f $NE₂)
+  snd (∘diagNEᴸ f) = ∣ 2 , is2Lipschitz∘diagNE f ∣₁

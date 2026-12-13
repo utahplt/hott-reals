@@ -62,38 +62,41 @@ module _ (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN
   open IsContinuousAt
   open IsNonExpansive
 
-  -- Theorem 3.19
-  continuous≡ : (f g : C[ ℭM , N ])
-              → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
-  continuous≡ (f , fc) (g , gc) f∘ι≡g∘ι = Elimℭ-Prop.go e where
-    open PremetricReasoning N
-    e : Elimℭ-Prop λ x → f x ≡ g x
-    e .funι           = f∘ι≡g∘ι
-    e .funLim x xc IH = N.isSeparated≈ _ _ λ ε → proof _ , N.isProp≈ _ _ ε by do
-      (δf , ∼δf→≈ε/2) ← fc (lim x xc) .pres≈ (ε /2₊)
-      (δg , ∼δg→≈ε/2) ← gc (lim x xc) .pres≈ (ε /2₊)
-      let
-        limx≈xδ : ∀ {η} → min₊ δf δg /2₊ <₊ η → lim x xc ℭM.≈[ η ] x (min₊ δf δg /2₊)
-        limx≈xδ = ℭM.isSym≈ _ _ _ ∘ isLimit≈< ℭM x _ (ℭM.isLimitLim x xc) _ _
+  -- Characterization of equality of different kind of mappings from ℭ M
+  module Mappingsℭ≡ where
 
-      return (begin≈[ ε ]⟨ /2+/2≡id ⟨ ε ⟩₊ ⟩
-        f (lim x xc)             ≈[ ε /2₊ ]⟨     ∼δf→≈ε/2 _ $ limx≈xδ $ min/2₊<L δf δg  ⟩
-        f (x (min₊ δf δg /2₊)) ≡→≈⟨ IH (min₊ δf δg /2₊) ⟩
-        g (x (min₊ δf δg /2₊))   ≈[ ε /2₊ ]⟨ ≈⁻ (∼δg→≈ε/2 _ $ limx≈xδ $ min/2₊<R δf δg) ⟩
-        g (lim x xc)             ≈∎)
-    e .is-prop x = N.is-set (f x) (g x)
+    -- Theorem 3.19
+    Cℭ≡ : (f g : C[ ℭM , N ])
+        → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
+    Cℭ≡ (f , fc) (g , gc) f∘ι≡g∘ι = Elimℭ-Prop.go e where
+      open PremetricReasoning N
+      e : Elimℭ-Prop λ x → f x ≡ g x
+      e .funι           = f∘ι≡g∘ι
+      e .funLim x xc IH = N.isSeparated≈ _ _ λ ε → proof _ , N.isProp≈ _ _ ε by do
+        (δf , ∼δf→≈ε/2) ← fc (lim x xc) .pres≈ (ε /2₊)
+        (δg , ∼δg→≈ε/2) ← gc (lim x xc) .pres≈ (ε /2₊)
+        let
+          limx≈xδ : ∀ {η} → min₊ δf δg /2₊ <₊ η → lim x xc ℭM.≈[ η ] x (min₊ δf δg /2₊)
+          limx≈xδ = ℭM.isSym≈ _ _ _ ∘ isLimit≈< ℭM x _ (ℭM.isLimitLim x xc) _ _
 
-  uContinuous≡ : (f g : UC[ ℭM , N ])
-               → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
-  uContinuous≡ f g = continuous≡ (UC→C f) (UC→C g)
+        return (begin≈[ ε ]⟨ /2+/2≡id ⟨ ε ⟩₊ ⟩
+          f (lim x xc)             ≈[ ε /2₊ ]⟨    ∼δf→≈ε/2 _ $ limx≈xδ $ min/2₊<L δf δg ⟩
+          f (x (min₊ δf δg /2₊)) ≡→≈⟨ IH (min₊ δf δg /2₊) ⟩
+          g (x (min₊ δf δg /2₊))   ≈[ ε /2₊ ]⟨ ≈⁻ (∼δg→≈ε/2 _ $ limx≈xδ $ min/2₊<R δf δg) ⟩
+          g (lim x xc)             ≈∎)
+      e .is-prop x = N.is-set (f x) (g x)
 
-  lipschitz≡ : (f g : L[ ℭM , N ])
-             → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
-  lipschitz≡ f g = continuous≡ (L→C f) (L→C g)
+    UCℭ≡ : (f g : UC[ ℭM , N ])
+         → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
+    UCℭ≡ f g = Cℭ≡ (UC→C f) (UC→C g)
 
-  nonExpansive≡ : (f g : NE[ ℭM , N ])
-                → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
-  nonExpansive≡ f g = continuous≡ (NE→C f) (NE→C g)
+    Lℭ≡ : (f g : L[ ℭM , N ])
+        → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
+    Lℭ≡ f g = Cℭ≡ (L→C f) (L→C g)
+
+    NEℭ≡ : (f g : NE[ ℭM , N ])
+         → (∀ z → fst f (ι z) ≡ fst g (ι z)) → ∀ z → fst f z ≡ fst g z
+    NEℭ≡ f g = Cℭ≡ (NE→C f) (NE→C g)
 
   module Liftⁿ (N-com : isComplete N) where
 
@@ -104,20 +107,23 @@ module _ (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN
       isLimitN : ∀ x xc → isLimit N x (limN x xc)
       isLimitN = (snd ∘_) ∘ N-com
 
-    liftNE : NE[ M , N ] → NE[ ℭM , N ]
-    liftNE (f , is-ne) = RecℭSym.go r , isnonexpansive λ _ _ _ → RecℭSym.go∼ r
-      module LiftNonExpansive where
-      r : RecℭSym ⟨ N ⟩ λ u v ε → u N.≈[ ε ] v
-      r .funι     = f
-      r .funLim   = (fst ∘_) ∘ N-com
-      r .funEq    = N.isSeparated≈
-      r .ι︵ι     = pres≈ is-ne
-      r .ι︵lim   = λ x y ε δ yc → subst≈ N _ _ (ℚ.+Comm ⟨ δ ⟩₊ ⟨ ε ⟩₊) ∘
+    module LiftIsNE (f : ⟨ M ⟩ → ⟨ N ⟩) (is-ne : IsNonExpansive (snd M) f (snd N)) where
+      recℭ : RecℭSym ⟨ N ⟩ λ u v ε → u N.≈[ ε ] v
+      recℭ .funι     = f
+      recℭ .funLim   = (fst ∘_) ∘ N-com
+      recℭ .funEq    = N.isSeparated≈
+      recℭ .ι︵ι     = pres≈ is-ne
+      recℭ .ι︵lim   = λ x y ε δ yc → subst≈ N _ _ (ℚ.+Comm ⟨ δ ⟩₊ ⟨ ε ⟩₊) ∘
         isLim≈+ N (f x) y (fst (N-com y yc)) δ ε (snd (N-com y yc))
-      r .lim︵lim = λ x y ε δ η xc yc → subst≈ N _ _ (lemma ℚCR ⟨ ε ⟩₊ ⟨ δ ⟩₊ ⟨ η ⟩₊) ∘
+      recℭ .lim︵lim = λ x y ε δ η xc yc → subst≈ N _ _ (lemma ℚCR ⟨ ε ⟩₊ ⟨ δ ⟩₊ ⟨ η ⟩₊) ∘
         isLim≈+₂ N x y _ _ ε δ η (snd (N-com x xc)) (snd (N-com y yc))
-      r .isSym︵  = N.isSym≈
-      r .isProp︵ = N.isProp≈
+      recℭ .isSym︵  = N.isSym≈
+      recℭ .isProp︵ = N.isProp≈
+
+
+    liftNE : NE[ M , N ] → NE[ ℭM , N ]
+    fst (liftNE f) = RecℭSym.go (uncurry LiftIsNE.recℭ f)
+    snd (liftNE f) .pres≈ _ _ _ = RecℭSym.go∼ (uncurry LiftIsNE.recℭ f)
 
     liftNE∘ι : (f : NE[ M , N ]) → fst (liftNE f) ∘ ι ≡ fst f
     liftNE∘ι f = refl
@@ -169,6 +175,7 @@ module _ (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN
           x [ mean₊ δ ε -₊ δ ]⟨ <→<mean ⟨ δ ⟩₊ ⟨ ε ⟩₊ δ<ε ⟩
 
 module _ (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN' ℓN) where
+  open Mappingsℭ≡ {ℓM = ℓM} {ℓM'} M N
   private
     ℭM = ℭPremetricSpace ℓM' M
     module N = PremetricStr (snd N)
@@ -195,7 +202,7 @@ module _ (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace ℓN
 
     isPropΣLiftL : (f : L[ M , N ]) → isProp (Σ[ g ∈ L[ ℭM , N  ] ] (fst g ∘ ι ≡ fst f))
     isPropΣLiftL f (g , g∘ι≡f) (h , h∘ι≡f) = Σ≡Prop (λ _ → isSet→ N.is-set _ _) $
-      L≡ $ funExt $ lipschitz≡ _ _ g h $ funExt⁻ $ g∘ι≡f ∙ sym h∘ι≡f
+      L≡ $ funExt $ Lℭ≡ g h $ funExt⁻ $ g∘ι≡f ∙ sym h∘ι≡f
 
     ΣLiftL : (f : L[ M , N ]) → Σ[ g ∈ L[ ℭM , N ] ] (fst g ∘ ι ≡ fst f)
     ΣLiftL f = PT.rec (isPropΣLiftL f)
@@ -211,12 +218,12 @@ module nAry (M : PremetricSpace ℓM (ℓ-max ℓM ℓM')) (N : PremetricSpace �
   private ℭM = ℭPremetricSpace ℓM' M
 
   module nAryLiftⁿ (N-com : isComplete N) where
+    open ∘Properties ℭM
 
     _AryLiftNEⁿ : (n : ℕ) → NE[ n AryNE[ M , N ]PrSpace , n AryNE[ ℭM , N ]PrSpace ]
     zero  AryLiftNEⁿ = idⁿ
     suc n AryLiftNEⁿ = (n AryLiftNEⁿ ⁿ∘ⁿ-) ∘NE liftNEⁿ where
-      open ∘Properties ℭM
       open Liftⁿ M (n AryNE[ M , N ]PrSpace) (isCompleteNAryNE n M N N-com)
 
-    _AryLiftNE : (n : ℕ) → n AryNE[ M , N ] → n AryNE[ ℭM , N ]
-    n AryLiftNE = fst (n AryLiftNEⁿ)
+    _AryLiftNE_ : (n : ℕ) → n AryNE[ M , N ] → n AryNE[ ℭM , N ]
+    _AryLiftNE_ n = fst (n AryLiftNEⁿ)
